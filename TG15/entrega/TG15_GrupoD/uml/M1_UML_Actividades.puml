@@ -123,7 +123,7 @@ start
 :Leer robots.txt de las fuentes nuevas\n(Mining.com RSS, Nasdaq RSS);
 :Consultar las fuentes para los 10 activos del grupo\n(RSS, APIs públicas y StockTwits);
 if (¿La fuente falla?\n(error 429, 403 o tiempo agotado)) then (sí)
-    #FFE0E0:«fuente falla»: registrar fuente, consulta y error\ny seguir con las demás;
+    :«fuente falla»: registrar fuente, consulta y error\ny seguir con las demás; <<#FFE0E0>>
 else (no)
     :Guardar título, enlace, fecha y fuente;
 endif
@@ -132,7 +132,7 @@ endif
 :Quitar casi duplicados: coseno > 0,9\nsobre TF-IDF sin min_df, por activo;
 :Medir por activo: documentos, fuentes,\n% de repetición y % de los últimos 7 días;
 if (¿Menos de 20 documentos únicos?) then (sí)
-    #FFF3C4:Marcar «baja confianza»;
+    :Marcar «baja confianza»; <<#FFF3C4>>
 else (no)
     :Marcar «suficiente»;
 endif

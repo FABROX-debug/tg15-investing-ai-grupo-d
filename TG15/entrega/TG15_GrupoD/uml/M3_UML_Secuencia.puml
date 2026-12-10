@@ -6,7 +6,11 @@ skinparam actorStyle awesome
 skinparam style strictuml
 skinparam RoundCorner 15
 skinparam BoxPadding 15
-skinparam ParticipantPadding 20
+<style>
+participant {
+  Padding 20
+}
+</style>
 skinparam defaultFontName "Arial"
 skinparam backgroundColor white
 skinparam Shadowing true
