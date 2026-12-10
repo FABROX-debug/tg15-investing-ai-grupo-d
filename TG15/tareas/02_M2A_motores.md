@@ -28,7 +28,7 @@ Cifras del profesor, solo para comparar:
 
 1. Corre el notebook de la Guía 3 con los **mensajes de StockTwits de los 10 activos del grupo**, que tienen la etiqueta Bullish o Bearish de su autor.
    - Empieza con el CSV de respaldo filtrado a nuestros 10 activos.
-   - Cuando Franco publique los datos del grupo (sábado 12:00), vuelve a correrlo con esos.
+   - Cuando Franco publique los datos del grupo, vuelve a correrlo con esos.
 2. Compara los motores **VADER, Loughran-McDonald, FinBERT y el LLM libre**. Para cada uno calcula:
    - cobertura (% de mensajes donde el motor da un veredicto);
    - exactitud balanceada;

@@ -2,7 +2,7 @@
 
 **Responsable:** Franco Matos · **Rama:** `m1-noticias` · **Especificación:** sección 4 (Misión 1)
 
-Recolectas las noticias de los 10 activos del grupo desde varias fuentes, mides su calidad por activo y lo publicas en el sitio. Eres el primero de la cadena: Renzo y Leonardo usan tus noticias. **Tu fecha clave es el sábado 12/12 a las 12:00.**
+Recolectas las noticias de los 10 activos del grupo desde varias fuentes, mides su calidad por activo y lo publicas en el sitio. Eres el primero de la cadena: Renzo y Leonardo usan tus noticias. **Las noticias son lo primero que se necesita: publícalas apenas las tengas.**
 
 ## Insumos
 
@@ -46,7 +46,7 @@ Acuérdalo con Fabrizio antes de programar la página.
 
 ```json
 {
-  "generado_en": "2026-12-12T15:00:00Z",
+  "generado_en": "AAAA-MM-DDTHH:MM:SSZ",
   "activos": ["BVN", "SCCO", "..."],
   "fuentes": [
     {"fuente": "Yahoo Finance RSS", "documentos": 0, "estado": "ok", "robots_txt": "https://...", "error": null}
@@ -84,7 +84,7 @@ Escribe las respuestas en `TG15/entrega/TG15_GrupoD/informe/secciones/03_M1_noti
 
 ## Además
 
-Como armaste el informe del TG14, eres el **revisor del informe final**. El lunes 14/12, antes de las 18:00, revisa el `.docx` que arma Fabrizio:
+Como armaste el informe del TG14, eres el **revisor del informe final**. Antes de la entrega, revisa el `.docx` que arma Fabrizio:
 
 - que no pase de 15 páginas;
 - que las cifras coincidan con el sitio;

@@ -4,14 +4,14 @@
 
 Tu trabajo es que las ocho partes terminen en **un solo sistema publicado que funciona**, con QA en verde, y que la entrega salga completa. No programas un módulo propio. Armas la base para que nadie choque, unes los PR y produces el informe, el zip y el video.
 
-## 1. Hoy (jueves 10/12)
+## 1. Lo primero
 
 - [ ] Invitar a los 8 al repo: *Settings → Collaborators → Add people*, con el usuario de GitHub de cada uno. Rol: *Write*.
-- [ ] Escribirle al profesor: el grupo no entregó el 9/12, ¿acepta la entrega tarde y hasta cuándo?
+- [ ] Escribirle al profesor: el grupo no entregó el 9/12 y entrega hoy; ¿lo acepta?
 - [ ] En la misma consulta: la Tabla 1 de la especificación pide una **«invitación de verificación»**. Preguntar si quiere que se invite a su cuenta de GitHub (`mbaernestocr-tech`) al repo.
 - [ ] Mandar al grupo el enlace a `TG15/README.md` y pedir que cada uno lea su ficha.
 
-## 2. Esqueleto técnico (viernes 11/12, después del examen)
+## 2. Esqueleto técnico (apenas invites al grupo)
 
 Es lo más importante que haces. Con el esqueleto en `main`, cada uno solo llena **sus** archivos y no hay conflictos en los archivos compartidos. Hazlo en un solo PR (`integracion-esqueleto`) y únelo apenas QA salga en verde.
 
@@ -70,7 +70,7 @@ Las encontré leyendo el código. Si no se arreglan, el sistema se rompe solo:
 
 El repo se copió con QA fallando en `tests/datos/test_cortes.py`. El índice `data_real/cortes/index.json` tiene los 12 cortes mensuales de noviembre de 2025 a octubre de 2026, y la prueba espera de diciembre de 2025 a noviembre de 2026. El repo del profesor tiene el mismo fallo.
 
-Se arregla regenerando los cortes: *Actions → Actualizar datos reales → Run workflow → modo `cortes`*. El 10/12 a las 17:00 lo intenté y falló porque Yahoo devolvió datos incoherentes de EPU (`EPU: OHLC incoherente`); es un problema pasajero de la descarga. Vuelve a lanzarlo después del cierre del mercado (desde las 17:30 de Lima) y revisa que QA quede en verde **antes** del esqueleto. Si no, todos los PR saldrán en rojo por algo que no es suyo.
+Se arregla regenerando los cortes: *Actions → Actualizar datos reales → Run workflow → modo `cortes`*. Un primer intento falló porque Yahoo devolvió datos incoherentes de EPU (`EPU: OHLC incoherente`); es un problema pasajero de la descarga. Vuelve a lanzarlo y revisa que QA quede en verde **antes** del esqueleto. Si no, todos los PR saldrán en rojo por algo que no es suyo.
 
 ### 2.5 Contrato y dependencias
 
@@ -83,14 +83,14 @@ Se arregla regenerando los cortes: *Actions → Actualizar datos reales → Run 
 - [ ] QA en verde en el PR del esqueleto. Únelo.
 - [ ] Avisa en el grupo: «ya pueden crear sus ramas desde `main`».
 
-## 3. Sábado y domingo: integrar
+## 3. Integrar
 
 - [ ] Revisa cada PR: que cumpla las reglas del [README](../README.md#reglas-que-no-se-negocian) (nada a mano en `data_real/`, nada de cifras a mano, referencia ingenua visible, aviso educativo, SUBE/BAJA con símbolo).
 - [ ] Une solo con QA en verde. Si dos PR chocan, resuelve tú el conflicto o pide al dueño que actualice su rama.
 - [ ] Después de unir los módulos de Python, corre el workflow: *Actions → Actualizar datos reales → Run workflow → `diario`*. La primera vez puede tardar. Revisa que publique los JSON nuevos.
-- [ ] Domingo 23:00: todo en `main`, sitio actualizado.
+- [ ] Todo en `main`, sitio actualizado.
 
-## 4. Lunes: informe, evidencias, zip y entrega
+## 4. Informe, evidencias, zip y entrega
 
 - [ ] README de la raíz: cambia las URLs del profesor por las del grupo. Lo pide la guía de la línea base.
 - [ ] Evidencias en `TG15/entrega/TG15_GrupoD/evidencias/`: Actions en verde, QA en verde y una captura por página (si alguien no subió la suya).
@@ -107,7 +107,7 @@ Ver [VIDEO.md](../VIDEO.md). Tú abres la reunión, la grabas, la subes a YouTub
 - **0:00–1:00 · Arquitectura general.** Presentas al grupo y los 10 activos. Explicas cómo viajan los datos: Python en GitHub Actions → JSON con contrato y validador → sitio en GitHub Pages. Muestras Actions y QA en verde.
 - **8:00–9:00 · Reparto y aprendizajes.** Muestras la tabla del reparto, dices un aprendizaje del grupo y cierras con el aviso de que no es asesoría de inversión.
 
-## 6. Entrega (lunes 14/12, 23:59, o la fecha que dé el profesor)
+## 6. Entrega (hoy, apenas esté todo)
 
 - [ ] Classroom, pregunta **W15.Specs**: la URL del repo del grupo. Adjunta también lo que pide la especificación: URL del sitio, URL del video y el zip.
 - [ ] Tabla del profesor, fila **Eq.D**: repo, demo (sitio) y video.

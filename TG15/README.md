@@ -18,10 +18,7 @@ Antes de programar, lee el [`README.md`](../README.md) de la raíz, sobre todo �
 
 ## Plazo
 
-La entrega oficial era el **miércoles 9/12 a las 23:59** y no se hizo. Fabrizio le pregunta al profesor si acepta la entrega tarde y hasta cuándo.
-Mientras tanto trabajamos con esta fecha objetivo: **lunes 14/12, 23:59**. Si el profesor da otra fecha, se mueve todo el cronograma.
-
-El **examen es el viernes 11/12** (Temas 9 a 15). Hasta el examen nadie programa: solo lee tu ficha y estudia.
+**Todo se hace hoy.** La entrega oficial era el miércoles 9/12 a las 23:59 y ya pasó: se entrega apenas el sistema, el informe, el zip y el video estén listos. No hay cronograma por días; hay un **orden de trabajo** (más abajo) y cada uno avanza su parte en paralelo desde ya.
 
 ## Activos del grupo
 
@@ -53,33 +50,34 @@ SEMILLA = 2026
 | 7 | **Jhan Reyes** | M3-B · Modelos del curso: Tema 10 y Tema 12 | Series de tiempo (nuevo) y regresión (revisar la existente) | [07_M3B_T10_T12.md](tareas/07_M3B_T10_T12.md) |
 | 8 | **Leslie Diaz** | M3-B · Modelos del curso: Tema 13 y Tema 14 | Clasificación (revisar la existente) e interpretabilidad con semáforo (nuevo); tabla de modelos desplegados | [08_M3B_T13_T14.md](tareas/08_M3B_T13_T14.md) |
 
-El reparto se armó según lo que cada uno hizo antes: Jhan y Yosef hicieron los labs de series de tiempo, Leonardo el TG11 de clasificación, Franco armó el informe y los diagramas del TG14 y Fabrizio los Lab 13 de interpretabilidad. Si alguien domina más JavaScript o Python que otro, cámbienlo **antes del sábado** y avísenle a Fabrizio para actualizar esta tabla.
+El reparto se armó según lo que cada uno hizo antes: Jhan y Yosef hicieron los labs de series de tiempo, Leonardo el TG11 de clasificación, Franco armó el informe y los diagramas del TG14 y Fabrizio los Lab 13 de interpretabilidad. Si alguien domina más JavaScript o Python que otro, cámbienlo **antes de empezar** y avísenle a Fabrizio para actualizar esta tabla.
 
 Las fichas no reemplazan la especificación: si algo no está claro, manda el PDF del profesor.
 
-## Cronograma
+## Orden de trabajo (todo hoy)
 
-| Cuándo | Qué | Quién |
+No hay horas fijas: cada paso empieza apenas termina el anterior. Avisa en el grupo cada vez que termines un paso.
+
+| Paso | Qué | Quién |
 |---|---|---|
-| **Jue 10/12** | Fabrizio invita al repo. Cada uno acepta la invitación y lee su ficha. | Todos |
-| **Vie 11/12**, después del examen | Fabrizio sube el **esqueleto**: páginas y módulos vacíos ya registrados en la navegación, el service worker, los textos, el pipeline y el validador. Así nadie más toca archivos compartidos. | Fabrizio |
-| **Vie 11/12**, noche | Cada uno clona, crea su rama y corre la guía o el notebook base de su parte con los 10 activos. Avisa en el grupo «mi parte corre». | Todos |
-| **Sáb 12/12, 12:00** | Noticias del grupo publicadas en `TG15/datos/` (las usan Renzo y Leonardo). | Franco |
-| **Sáb 12/12, 20:00** | Cada módulo de Python genera su JSON, aunque la página no esté terminada. PR abierto en borrador. | Todos |
-| **Dom 13/12, 14:00** | `12_senal_texto.json` con la señal final (la usa la recomendación). | Leonardo |
-| **Dom 13/12, 20:00** | Página terminada, pruebas pasando, diagrama `.puml` + PNG, respuestas T3 y sección del informe. PR listo para revisar. | Todos |
-| **Dom 13/12, 23:00** | Todo unido en `main` y datos regenerados con el workflow. | Fabrizio |
-| **Lun 14/12, 12:00** | Sitio completo publicado. Cada uno revisa sus cifras en el sitio y en el informe. | Todos |
-| **Lun 14/12, 19:00** | Ensayo del video por Meet, cronometrado. | Todos |
-| **Lun 14/12, 20:00** | Grabación del video. | Todos |
-| **Lun 14/12, 23:59** | Entrega en Classroom y fila Eq.D en la tabla del profesor. | Fabrizio |
+| 1 | Aceptar la invitación de GitHub, clonar el repo y leer la ficha completa. | Todos |
+| 2 | Subir el **esqueleto**: páginas y módulos vacíos ya registrados en la navegación, el service worker, los textos, el pipeline y el validador, para que nadie más toque archivos compartidos. Mientras tanto, los demás ya corren la guía o el notebook de su parte. | Fabrizio |
+| 3 | Crear tu rama desde `main` (ya con el esqueleto) y correr tu parte con los 10 activos. | Todos |
+| 4 | Publicar las noticias del grupo en `TG15/datos/` (las usan Renzo y Leonardo). **Es lo primero que se necesita.** | Franco |
+| 5 | Cada módulo de Python genera su JSON, aunque la página no esté terminada. PR abierto en borrador. | Todos |
+| 6 | `12_senal_texto.json` con la señal final (la usa la recomendación de Kevin). | Leonardo |
+| 7 | Página terminada, pruebas pasando, diagrama `.puml` + PNG, respuestas T3 y sección del informe. PR listo para revisar. | Todos |
+| 8 | Todo unido en `main` y datos regenerados con el workflow. Sitio completo publicado. | Fabrizio |
+| 9 | Cada uno revisa sus cifras en el sitio y en el informe. | Todos |
+| 10 | Ensayo corto y grabación del video por Meet (ver [VIDEO.md](VIDEO.md)). | Todos |
+| 11 | Informe, zip, entrega en Classroom y fila Eq.D en la tabla del profesor. | Fabrizio |
 
 ## Quién espera a quién
 
 - **Renzo y Leonardo** empiezan con los datos de respaldo del profesor ([`datos/`](https://github.com/mbaernestocr-tech/mineria-textos-bursatil-dm-lab14/tree/main/datos) del Lab 14) y cambian a las noticias del grupo cuando Franco las publique. La corrida final tiene que ser con datos del grupo.
 - **Kevin** necesita la señal de texto de Leonardo. Mientras tanto programa con `datos/26.12.04.G4_senal_texto.json` del profesor y al final cambia al archivo del grupo.
 - **Hilton, Yosef, Jhan y Leslie** no dependen de nadie: usan datos que ya están en `data_real/` (correlaciones, carteras, precios y modelos).
-- **El informe, el zip y el video** dependen de todos. Si te vas a atrasar, avisa en el grupo apenas lo sepas, no el domingo en la noche.
+- **El informe, el zip y el video** dependen de todos. Si te vas a atrasar, avisa en el grupo apenas lo sepas.
 
 ## Cómo trabajamos en el repo
 

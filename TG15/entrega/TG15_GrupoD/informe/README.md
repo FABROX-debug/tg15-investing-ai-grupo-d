@@ -1,6 +1,6 @@
 # Informe
 
-El informe final es `TG15_GrupoD_Informe.docx`, de **15 páginas como máximo**. Se escribe primero por secciones en Markdown, en [`secciones/`](secciones/), para que cada uno trabaje en su archivo sin chocar. El lunes Fabrizio las pasa al `.docx` con la portada del TG14 y Franco revisa.
+El informe final es `TG15_GrupoD_Informe.docx`, de **15 páginas como máximo**. Se escribe primero por secciones en Markdown, en [`secciones/`](secciones/), para que cada uno trabaje en su archivo sin chocar. Al final Fabrizio las pasa al `.docx` con la portada del TG14 y Franco revisa.
 
 | Sección | Archivo | Responsable | Extensión aprox. |
 |---|---|---|---|

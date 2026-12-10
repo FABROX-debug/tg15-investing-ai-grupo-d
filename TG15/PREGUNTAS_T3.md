@@ -42,6 +42,6 @@ Respuesta corta y directa: 3 a 6 líneas, con la cifra en la primera frase.
 | M4-3 | ¿Qué dos carteras del sistema son casi iguales y qué implica para el usuario? | Hilton |
 | M4-4 | ¿Qué límites tiene el reporte (por qué la silueta es baja y por qué no certifica una cartera)? | Hilton |
 
-## Antes del examen (viernes 11/12)
+## Para el examen
 
 Las preguntas sirven también para estudiar los Temas 9 a 15. Léelas todas, no solo las tuyas.

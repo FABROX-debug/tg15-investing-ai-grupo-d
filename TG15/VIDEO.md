@@ -45,17 +45,16 @@ La especificación sugiere 2 minutos de arquitectura, 4 de demo, 2 de honestidad
 4. Cierra notificaciones (WhatsApp Web, correo). Que no aparezcan datos personales en la pantalla: barra de favoritos, otras pestañas, correo.
 5. Conéctate 10 minutos antes.
 
-## Día de grabación: lunes 14/12
+## Grabación (hoy, apenas el sitio esté completo)
 
-| Hora | Qué |
+| Paso | Qué |
 |---|---|
-| 19:00 | **Ensayo completo** por Meet, cronometrado. Se corrigen tiempos y transiciones. |
-| 19:45 | Se arregla lo que falló en el ensayo (si es del sitio, lo ve Fabrizio). |
-| 20:00 | **Grabación.** Una sola toma de corrido; si sale mal, se repite completa. Máximo 3 tomas. |
-| 21:00 | Fabrizio corta el inicio y el final y lo sube a YouTube como **no listado**. Título: «TG15 Grupo D · Investing AI · Minería de Datos». |
-| 21:30 | Fabrizio pasa el enlace al grupo. Cada uno revisa que se vea y se oiga su parte. |
-
-**Cambio de turno:** al terminar, di «le paso a …» y deja de compartir. El siguiente comparte de inmediato.
+| 1 | Fabrizio avisa en el grupo que el sitio está completo y pasa el enlace de Meet. |
+| 2 | **Ensayo completo**, cronometrado. Se corrigen tiempos y transiciones. |
+| 3 | Se arregla lo que falló en el ensayo (si es del sitio, lo ve Fabrizio). |
+| 4 | **Grabación.** Una sola toma de corrido; si sale mal, se repite completa. Máximo 3 tomas. |
+| 5 | Fabrizio corta el inicio y el final y lo sube a YouTube como **no listado**. Título: «TG15 Grupo D · Investing AI · Minería de Datos». |
+| 6 | Fabrizio pasa el enlace al grupo. Cada uno revisa que se vea y se oiga su parte. |
 
 ## Lista de verificación antes de subir
 
@@ -69,8 +68,8 @@ La especificación sugiere 2 minutos de arquitectura, 4 de demo, 2 de honestidad
 - [ ] No se ven datos personales (correos, códigos, teléfonos).
 - [ ] Está como **no listado** y el enlace abre sin iniciar sesión.
 
-## Si alguien no puede el lunes
+## Si alguien no puede conectarse a la grabación
 
 - Graba su parte **el mismo día**, con cámara y pantalla, del mismo largo y sobre el sitio publicado.
 - Fabrizio la pega en su lugar del guion, como un corte limpio, sin ocultar fallas.
-- **Avisa antes del domingo** para coordinarlo.
+- **Avisa apenas lo sepas** para coordinarlo.

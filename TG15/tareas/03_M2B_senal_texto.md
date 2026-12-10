@@ -2,7 +2,7 @@
 
 **Responsable:** Leonardo Panta · **Rama:** `m2-senal` · **Especificación:** sección 5 (Misión 2)
 
-Entrenas el clasificador de texto y conviertes su salida en una **señal por activo**: una probabilidad de que el texto sea alcista, con encogimiento. La validas con honestidad y la publicas en `12_senal_texto.json`, que el sistema usa como cuarta señal. Kevin depende de ti. **Tu fecha clave es el domingo 13/12 a las 14:00.**
+Entrenas el clasificador de texto y conviertes su salida en una **señal por activo**: una probabilidad de que el texto sea alcista, con encogimiento. La validas con honestidad y la publicas en `12_senal_texto.json`, que el sistema usa como cuarta señal. Kevin depende de ti: **publica la señal apenas la tengas.**
 
 ## Insumos
 
@@ -91,7 +91,7 @@ Cierras diciendo que **todavía no hay validación prospectiva**. Ver [VIDEO.md]
 ## Terminado cuando
 
 - [ ] `12_senal_texto.json` generado por el pipeline y validado, con los bloques de Renzo y Kevin.
-- [ ] Avisado en el grupo el domingo antes de las 14:00 (Kevin lo usa).
+- [ ] Avisado en el grupo apenas estuvo (Kevin lo usa).
 - [ ] `senal_texto.html` completa, sin cifras a mano.
 - [ ] Prueba pasando, QA en verde.
 - [ ] Respuestas M2-3 y M2-4 escritas.

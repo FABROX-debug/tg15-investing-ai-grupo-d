@@ -1,6 +1,6 @@
 # TG15_GrupoD · contenido del zip
 
-Esta carpeta es lo que va dentro de `TG15_GrupoD.zip`. Fabrizio arma el zip el lunes 14/12.
+Esta carpeta es lo que va dentro de `TG15_GrupoD.zip`. Fabrizio arma el zip al final, cuando todo está en `main`.
 
 | Carpeta | Qué va | Quién lo pone |
 |---|---|---|
