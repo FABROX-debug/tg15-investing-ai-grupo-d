@@ -1,0 +1,224 @@
+{
+ "fecha": "2026-12-10",
+ "semilla": 2026,
+ "modelo": {
+  "elegido": "B · léxicos (VADER + LM)",
+  "division": "cronológica 70 / 30",
+  "entrenamiento": 202,
+  "prueba": 87,
+  "entrenamiento_fechas": [
+   "2025-09-22",
+   "2026-12-04"
+  ],
+  "prueba_fechas": [
+   "2026-12-04",
+   "2026-12-10"
+  ],
+  "tasa_base_entrenamiento": 0.837,
+  "tasa_base_prueba": 0.506,
+  "comparacion": [
+   {
+    "modelo": "A · TF-IDF",
+    "auc": 0.544,
+    "exactitud_balanceada": 0.525,
+    "brier": 0.26,
+    "auc_ic95": [
+     0.419,
+     0.666
+    ]
+   },
+   {
+    "modelo": "B · léxicos (VADER + LM)",
+    "auc": 0.545,
+    "exactitud_balanceada": 0.497,
+    "brier": 0.261,
+    "auc_ic95": [
+     0.43,
+     0.661
+    ]
+   },
+   {
+    "modelo": "C · TF-IDF + léxicos",
+    "auc": 0.54,
+    "exactitud_balanceada": 0.493,
+    "brier": 0.266,
+    "auc_ic95": [
+     0.417,
+     0.661
+    ]
+   }
+  ],
+  "auc": 0.545,
+  "auc_ic95": [
+   0.42,
+   0.664
+  ],
+  "auc_sin_palabras_activo": 0.545,
+  "caida_auc": 0.0,
+  "palabras_quitadas": [
+   "aapl",
+   "alphabet",
+   "amazon",
+   "amzn",
+   "apple",
+   "aws",
+   "azure",
+   "barrick",
+   "bezos",
+   "bhp",
+   "billiton",
+   "blackwell",
+   "buenaventura",
+   "bvn",
+   "copilot",
+   "copper",
+   "fortuna",
+   "fsm",
+   "gemini",
+   "gold",
+   "goog",
+   "googl",
+   "google",
+   "gpu",
+   "gpus",
+   "ipad",
+   "iphone",
+   "jensen",
+   "mac",
+   "microsoft",
+   "msft",
+   "nvda",
+   "nvidia",
+   "openai",
+   "prime",
+   "scco",
+   "silver",
+   "southern",
+   "windows",
+   "youtube"
+  ],
+  "calibracion": [
+   {
+    "predicha": 0.249,
+    "real": 0.389
+   },
+   {
+    "predicha": 0.449,
+    "real": 0.558
+   },
+   {
+    "predicha": 0.556,
+    "real": 0.667
+   },
+   {
+    "predicha": 0.679,
+    "real": 0.412
+   }
+  ]
+ },
+ "senal_por_activo": [
+  {
+   "ticker": "BVN",
+   "documentos": 44,
+   "fuentes": 3,
+   "prob_cruda": 0.5057,
+   "prob_k3": 0.5054,
+   "prob_k10": 0.5047,
+   "prob_k30": 0.5034,
+   "lado": "sobre la mediana"
+  },
+  {
+   "ticker": "SCCO",
+   "documentos": 49,
+   "fuentes": 3,
+   "prob_cruda": 0.5002,
+   "prob_k3": 0.5002,
+   "prob_k10": 0.5002,
+   "prob_k30": 0.5001,
+   "lado": "sobre la mediana"
+  },
+  {
+   "ticker": "BHP",
+   "documentos": 54,
+   "fuentes": 4,
+   "prob_cruda": 0.5374,
+   "prob_k3": 0.5354,
+   "prob_k10": 0.5315,
+   "prob_k30": 0.524,
+   "lado": "sobre la mediana"
+  },
+  {
+   "ticker": "FSM",
+   "documentos": 81,
+   "fuentes": 4,
+   "prob_cruda": 0.532,
+   "prob_k3": 0.5309,
+   "prob_k10": 0.5285,
+   "prob_k30": 0.5234,
+   "lado": "sobre la mediana"
+  },
+  {
+   "ticker": "B",
+   "documentos": 81,
+   "fuentes": 4,
+   "prob_cruda": 0.4788,
+   "prob_k3": 0.4795,
+   "prob_k10": 0.4811,
+   "prob_k30": 0.4845,
+   "lado": "bajo la mediana"
+  },
+  {
+   "ticker": "AAPL",
+   "documentos": 72,
+   "fuentes": 5,
+   "prob_cruda": 0.4933,
+   "prob_k3": 0.4936,
+   "prob_k10": 0.4942,
+   "prob_k30": 0.4953,
+   "lado": "bajo la mediana"
+  },
+  {
+   "ticker": "MSFT",
+   "documentos": 72,
+   "fuentes": 4,
+   "prob_cruda": 0.4546,
+   "prob_k3": 0.4564,
+   "prob_k10": 0.4602,
+   "prob_k30": 0.468,
+   "lado": "bajo la mediana"
+  },
+  {
+   "ticker": "NVDA",
+   "documentos": 103,
+   "fuentes": 7,
+   "prob_cruda": 0.4256,
+   "prob_k3": 0.4277,
+   "prob_k10": 0.4321,
+   "prob_k30": 0.4423,
+   "lado": "bajo la mediana"
+  },
+  {
+   "ticker": "AMZN",
+   "documentos": 72,
+   "fuentes": 6,
+   "prob_cruda": 0.5073,
+   "prob_k3": 0.507,
+   "prob_k10": 0.5064,
+   "prob_k30": 0.5051,
+   "lado": "sobre la mediana"
+  },
+  {
+   "ticker": "GOOGL",
+   "documentos": 72,
+   "fuentes": 4,
+   "prob_cruda": 0.4908,
+   "prob_k3": 0.4912,
+   "prob_k10": 0.492,
+   "prob_k30": 0.4935,
+   "lado": "bajo la mediana"
+  }
+ ],
+ "k_principal": 10,
+ "cambian_de_lado_k3_k30": [],
+ "titulares_puntuados": 700
+}
