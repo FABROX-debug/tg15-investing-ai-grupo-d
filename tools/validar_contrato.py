@@ -8,6 +8,10 @@ import json
 import re
 from pathlib import Path
 import numpy as np
+try:
+    from tools.validar_tg15 import validar_tg15
+except ImportError:  # ejecutado como script desde tools/
+    from validar_tg15 import validar_tg15
 
 ROOT=Path(__file__).resolve().parents[1]
 CLAS=['Regresion logistica','SVC (kernel RBF)','k-vecinos (kNN)','Naive Bayes gaussiano','Arbol de decision','Random Forest','Extra Trees','AdaBoost','Gradient Boosting','XGBoost','LightGBM']
@@ -24,9 +28,13 @@ def finitos(x):
         for v in x:finitos(v)
     elif isinstance(x,(int,float)): exigir(np.isfinite(x),'Número no finito')
 
+# Nombres EXACTOS de la base del profesor. Antes se buscaba por prefijo (glob '11_*.json'), y eso choca con los
+# archivos nuevos del TG15 (11_noticias_calidad, 12_senal_texto, 13_clustering_carteras).
+NOMBRES={p.name[:2]:p.name for p in (ROOT/'data').glob('*.json')}
+
 def cargar(ruta,n):
-    files=list(ruta.glob(f'{n:02d}_*.json'));exigir(len(files)==1,f'Archivo {n:02d} ausente o duplicado')
-    return json.loads(files[0].read_text(encoding='utf-8'))
+    archivo=Path(ruta)/NOMBRES[f'{n:02d}'];exigir(archivo.exists(),f'Archivo {n:02d} ausente')
+    return json.loads(archivo.read_text(encoding='utf-8'))
 
 def validar_predicciones(d,ts,corte,modo):
     for n,nombres in [(5,CLAS+DL),(6,REG+DL)]:
@@ -250,8 +258,9 @@ def validar(ruta,modo='real'):
         exigir(audit['embargo_sesiones']==30 and audit['fechas_prueba']==252 and audit['n_prueba']==252*26,'Prueba temporal')
         exigir(all(m['n_prueba']==252*26 for m in d[5]['modelos']+d[6]['modelos']),'n_prueba real')
         exigir(all(a.get('ficticio') is True for a in d[12]),'Liga ficticia')
+        nuevos=validar_tg15(ruta,ts)
         exigir(sum(p.stat().st_size for p in ruta.rglob('*.json'))<=15_000_000,'Presupuesto 15 MB')
-    return {'modo':modo,'tickers':26,'archivos':13,'corte':corte,'R_REG_09_literal_incumple':literal}
+    return {'modo':modo,'tickers':26,'archivos':13+(nuevos if modo=='real' else 0),'corte':corte,'R_REG_09_literal_incumple':literal}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('ruta',type=Path);p.add_argument('--modo',choices=['real','profesor'],required=True);a=p.parse_args()

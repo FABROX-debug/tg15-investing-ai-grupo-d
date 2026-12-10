@@ -63,7 +63,16 @@
     "ayuda": "帮助",
     "acerca": "关于",
     "recomendaciones": "推荐",
-    "bloque_recomendaciones": "推荐"
+    "bloque_recomendaciones": "推荐",
+    "bloque_texto": "Text",
+    "noticias": "News and quality",
+    "sentimiento": "Sentiment engines",
+    "senal_texto": "Text signal",
+    "clustering_carteras": "Portfolio clustering",
+    "clustering_activos": "Asset clustering",
+    "grafo_correlacion": "Correlation graph",
+    "series_tiempo": "Time series",
+    "interpretabilidad": "Interpretability and monitoring"
   },
   "shell": {
     "datos": "数据：",
@@ -172,7 +181,15 @@
       "portafolios": "合成数据 · 模拟结果",
       "backtesting": "基于合成历史的回测 · 过往表现不代表未来结果",
       "leaderboard": "合成数据 · 虚构的示例联赛",
-      "recomendaciones": "合成数据 · 教学用推荐 · 不构成投资建议"
+      "recomendaciones": "合成数据 · 教学用推荐 · 不构成投资建议",
+      "noticias": "This module always shows the real data published by the group's pipeline.",
+      "sentimiento": "This module always shows the real data published by the group's pipeline.",
+      "senal_texto": "This module always shows the real data published by the group's pipeline.",
+      "clustering_carteras": "This module always shows the real data published by the group's pipeline.",
+      "clustering_activos": "This module always shows the real data published by the group's pipeline.",
+      "grafo_correlacion": "This module always shows the real data published by the group's pipeline.",
+      "series_tiempo": "This module always shows the real data published by the group's pipeline.",
+      "interpretabilidad": "This module always shows the real data published by the group's pipeline."
     },
     "real": {
       "global": "截至 {fecha} 收盘的 Yahoo Finance 真实数据，出于教学目的通过 yfinance（与 Yahoo 无关的项目）下载；可能有延迟或错误。模型由 A 组训练。不构成投资建议。",
@@ -1680,5 +1697,50 @@
     "como_ios": "在 iPhone 或 iPad（Safari）上：分享 → 添加到主屏幕。",
     "sin_conexion_explica": "离线时会打开最近保存的内容，并有横幅说明数据日期。不会保存摄像头模型。",
     "instalar_cancelado": "未安装应用。"
+  },
+  "tg15": {
+    "aviso_educativo": "Group D module with real data from the group's pipeline. Educational material: not investment advice.",
+    "sin_datos": "No data yet: {archivo} is missing from data_real. It is generated in the next pipeline run.",
+    "en_construccion": "Module under construction."
+  },
+  "noticias": {
+    "titulo_pagina": "News and quality · Ernesto Investing AI",
+    "titulo": "News and quality",
+    "sub": "News from several sources about the group's assets and the coverage quality of each one."
+  },
+  "sentimiento": {
+    "titulo_pagina": "Sentiment engines · Ernesto Investing AI",
+    "titulo": "Sentiment engines",
+    "sub": "Five sentiment engines compared with the label each message's author set."
+  },
+  "senal_texto": {
+    "titulo_pagina": "Text signal · Ernesto Investing AI",
+    "titulo": "Text signal",
+    "sub": "Probability that what is written about each asset is bullish, against the universe median."
+  },
+  "clustering_carteras": {
+    "titulo_pagina": "Portfolio clustering · Ernesto Investing AI",
+    "titulo": "Portfolio clustering",
+    "sub": "Is a portfolio really diversified? Send it to the clustering module and compare the system's portfolios."
+  },
+  "clustering_activos": {
+    "titulo_pagina": "Asset clustering · Ernesto Investing AI",
+    "titulo": "Asset clustering",
+    "sub": "Groups of assets that move together, with hierarchical clustering and K-means, against grouping by sector."
+  },
+  "grafo_correlacion": {
+    "titulo_pagina": "Correlation graph · Ernesto Investing AI",
+    "titulo": "Correlation graph",
+    "sub": "Network of assets linked by their correlation, with centrality, against a random network of the same density."
+  },
+  "series_tiempo": {
+    "titulo_pagina": "Time series · Ernesto Investing AI",
+    "titulo": "Time series",
+    "sub": "Forecast with its band for the group's assets, against persistence."
+  },
+  "interpretabilidad": {
+    "titulo_pagina": "Interpretability and monitoring · Ernesto Investing AI",
+    "titulo": "Interpretability and monitoring",
+    "sub": "What the model uses to decide and whether it can be trusted today, with a monitoring traffic light."
   }
 }

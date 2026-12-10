@@ -46,8 +46,18 @@ def descargar(corte=None, cache=True):
         frame = frame.ffill(limit=2)
         if not np.isfinite(frame.to_numpy()).all() or (frame[['o','h','l','c']]<=0).any().any() or (frame.v<0).any():
             raise ValueError(f'{ticker}: OHLCV inválido')
-        if (frame.h < frame[['o','l','c']].max(axis=1)-1e-5).any() or (frame.l > frame[['o','h','c']].min(axis=1)+1e-5).any():
-            raise ValueError(f'{ticker}: OHLC incoherente')
+        # TG15 Grupo D: Yahoo a veces publica una barra con el máximo por debajo de la apertura o el cierre (o el mínimo
+        # por encima). Si el desfase es pequeño (< 2 % del cierre) se corrige ajustando h y l, y se registra; si es
+        # mayor, se rechaza como antes.
+        maximo, minimo = frame[['o','l','c']].max(axis=1), frame[['o','h','c']].min(axis=1)
+        malas = (frame.h < maximo-1e-5) | (frame.l > minimo+1e-5)
+        if malas.any():
+            desfase = (np.maximum(maximo-frame.h, frame.l-minimo)/frame.c)[malas]
+            if (desfase > 0.02).any():
+                raise ValueError(f'{ticker}: OHLC incoherente')
+            frame.loc[malas,'h'] = np.maximum(frame.h, maximo)[malas]
+            frame.loc[malas,'l'] = np.minimum(frame.l, frame[['o','h','c']].min(axis=1))[malas]
+            print(f'Corrección OHLC {ticker}: {int(malas.sum())} sesiones ajustadas ({", ".join(frame.index[malas].strftime("%Y-%m-%d"))})',flush=True)
         datos[ticker] = frame
         print(f'Descarga {ticker}: {len(frame)} sesiones hasta {corte}',flush=True)
     desde = max(d.index.min() for d in datos.values())

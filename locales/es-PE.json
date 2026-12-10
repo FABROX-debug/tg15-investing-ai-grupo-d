@@ -55,7 +55,16 @@
     "ayuda": "Ayuda",
     "acerca": "Acerca de",
     "recomendaciones": "Recomendaciones",
-    "bloque_recomendaciones": "Recomendaciones"
+    "bloque_recomendaciones": "Recomendaciones",
+    "bloque_texto": "Texto",
+    "noticias": "Noticias y calidad",
+    "sentimiento": "Motores de sentimiento",
+    "senal_texto": "Señal de texto",
+    "clustering_carteras": "Clustering de carteras",
+    "clustering_activos": "Clustering de activos",
+    "grafo_correlacion": "Grafo de correlación",
+    "series_tiempo": "Series de tiempo",
+    "interpretabilidad": "Interpretabilidad y monitoreo"
   },
   "shell": {
     "datos": "Datos:",
@@ -166,7 +175,15 @@
       "portafolios": "Datos sintéticos · resultados simulados",
       "backtesting": "Backtesting sobre historia sintética · el desempeño pasado no garantiza resultados futuros",
       "leaderboard": "Datos sintéticos · liga ficticia de ejemplo",
-      "recomendaciones": "Datos sintéticos · recomendaciones educativas · No es asesoría de inversión"
+      "recomendaciones": "Datos sintéticos · recomendaciones educativas · No es asesoría de inversión",
+      "noticias": "Este módulo muestra siempre los datos reales que publica el pipeline del grupo.",
+      "sentimiento": "Este módulo muestra siempre los datos reales que publica el pipeline del grupo.",
+      "senal_texto": "Este módulo muestra siempre los datos reales que publica el pipeline del grupo.",
+      "clustering_carteras": "Este módulo muestra siempre los datos reales que publica el pipeline del grupo.",
+      "clustering_activos": "Este módulo muestra siempre los datos reales que publica el pipeline del grupo.",
+      "grafo_correlacion": "Este módulo muestra siempre los datos reales que publica el pipeline del grupo.",
+      "series_tiempo": "Este módulo muestra siempre los datos reales que publica el pipeline del grupo.",
+      "interpretabilidad": "Este módulo muestra siempre los datos reales que publica el pipeline del grupo."
     },
     "real": {
       "global": "Datos reales de Yahoo Finance al cierre del {fecha}, descargados con yfinance (proyecto no afiliado a Yahoo) con fines educativos; pueden tener retraso o errores. Modelos entrenados con el pipeline en Python del sistema. No es asesoría de inversión.",
@@ -1685,5 +1702,50 @@
     "como_ios": "En iPhone o iPad (Safari): Compartir → Agregar a la pantalla de inicio.",
     "sin_conexion_explica": "Sin conexión se abre lo último guardado y una franja dice desde qué fecha son los datos. No guarda los modelos de la cámara.",
     "instalar_cancelado": "No se instaló la app."
+  },
+  "tg15": {
+    "aviso_educativo": "Módulo del Grupo D con datos reales del pipeline del grupo. Material educativo: no es asesoría de inversión.",
+    "sin_datos": "Todavía no hay datos: falta {archivo} en data_real. Se genera en la próxima corrida del pipeline.",
+    "en_construccion": "Módulo en construcción."
+  },
+  "noticias": {
+    "titulo_pagina": "Noticias y calidad · Ernesto Investing AI",
+    "titulo": "Noticias y calidad",
+    "sub": "Noticias de varias fuentes sobre los activos del grupo y la calidad de la cobertura de cada uno."
+  },
+  "sentimiento": {
+    "titulo_pagina": "Motores de sentimiento · Ernesto Investing AI",
+    "titulo": "Motores de sentimiento",
+    "sub": "Cinco motores de sentimiento comparados con la etiqueta que puso el autor de cada mensaje."
+  },
+  "senal_texto": {
+    "titulo_pagina": "Señal de texto · Ernesto Investing AI",
+    "titulo": "Señal de texto",
+    "sub": "Probabilidad de que lo escrito sobre cada activo sea alcista, frente a la mediana del universo."
+  },
+  "clustering_carteras": {
+    "titulo_pagina": "Clustering de carteras · Ernesto Investing AI",
+    "titulo": "Clustering de carteras",
+    "sub": "¿Una cartera está diversificada de verdad? Envíala al módulo de clustering y compara las carteras del sistema."
+  },
+  "clustering_activos": {
+    "titulo_pagina": "Clustering de activos · Ernesto Investing AI",
+    "titulo": "Clustering de activos",
+    "sub": "Grupos de activos que se mueven juntos, con jerárquico y K-medias, frente a la agrupación por sector."
+  },
+  "grafo_correlacion": {
+    "titulo_pagina": "Grafo de correlación · Ernesto Investing AI",
+    "titulo": "Grafo de correlación",
+    "sub": "Red de activos unidos por su correlación, con su centralidad, frente a una red aleatoria de la misma densidad."
+  },
+  "series_tiempo": {
+    "titulo_pagina": "Series de tiempo · Ernesto Investing AI",
+    "titulo": "Series de tiempo",
+    "sub": "Pronóstico con su banda para los activos del grupo, frente a la persistencia."
+  },
+  "interpretabilidad": {
+    "titulo_pagina": "Interpretabilidad y monitoreo · Ernesto Investing AI",
+    "titulo": "Interpretabilidad y monitoreo",
+    "sub": "Qué usa el modelo para decidir y si hoy se puede confiar en él, con un semáforo de monitoreo."
   }
 }
