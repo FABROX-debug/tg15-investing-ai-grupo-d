@@ -42,11 +42,17 @@
   const NAVEGACION = [
     ["mercado", [["index.html", "nav.dashboard", "dashboard", "dashboard"], ["activo.html", "nav.activo", "activo", "activo"], ["comparador.html", "nav.comparador", "comparador", "comparar"]]],
     ["vigilancia", [["watchlist.html", "nav.watchlist", "watchlist", "estrella"], ["ordenes.html", "nav.ordenes", "ordenes", "historial"]]],
-    ["modelos", [["clasificacion.html", "nav.clasificacion", "clasificacion", "clasificacion", 1], ["regresion.html", "nav.regresion", "regresion", "regresion", 1]]],
+    ["modelos", [["clasificacion.html", "nav.clasificacion", "clasificacion", "clasificacion", 1], ["regresion.html", "nav.regresion", "regresion", "regresion", 1],
+      // TG15 Grupo D: modelos del curso (Temas 9, 10, 11 y 14) desplegados como páginas nuevas
+      ["clustering_activos.html", "nav.clustering_activos", "clustering_activos", "portafolios", 1], ["series_tiempo.html", "nav.series_tiempo", "series_tiempo", "regresion", 1],
+      ["grafo_correlacion.html", "nav.grafo_correlacion", "grafo_correlacion", "enlace", 1], ["interpretabilidad.html", "nav.interpretabilidad", "interpretabilidad", "ayuda", 1]]],
     // Bloque nuevo de la Spec W14 (G.4): sugerencias educativas a partir de los modelos, entre Modelos y Cartera
     ["recomendaciones", [["recomendaciones.html", "nav.recomendaciones", "recomendaciones", "recomendacion", 1]]],
+    // TG15 Grupo D: bloque de minería de textos (Misiones 1 y 2), entre Recomendaciones y Cartera
+    ["texto", [["noticias.html", "nav.noticias", "noticias", "info", 1], ["sentimiento.html", "nav.sentimiento", "sentimiento", "comparar", 1],
+      ["senal_texto.html", "nav.senal_texto", "senal_texto", "recomendacion", 1]]],
     ["cartera", [["optimizador.html", "nav.optimizador", "optimizador", "optimizador", 1], ["portafolios.html", "nav.portafolios", "portafolios", "portafolios", 1],
-      ["backtesting.html", "nav.backtesting", "backtesting", "backtesting", 1]]],
+      ["backtesting.html", "nav.backtesting", "backtesting", "backtesting", 1], ["clustering_carteras.html", "nav.clustering_carteras", "clustering_carteras", "cartera", 1]]],
     ["operacion", [["trading.html", "nav.trading", "trading", "trading"], ["leaderboard.html", "nav.leaderboard", "leaderboard", "trofeo"]]],
     ["cuenta", [["perfil.html", "nav.perfil", "perfil", "usuario"], ["configuracion.html", "shell.configuracion", "configuracion", "ajustes"],
       ["ayuda.html", "nav.ayuda", "ayuda", "ayuda"], ["acerca.html", "nav.acerca", "acerca", "info"]]]

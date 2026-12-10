@@ -55,7 +55,16 @@
     "ayuda": "Help",
     "acerca": "About",
     "recomendaciones": "Recommendations",
-    "bloque_recomendaciones": "Recommendations"
+    "bloque_recomendaciones": "Recommendations",
+    "bloque_texto": "Text",
+    "noticias": "News and quality",
+    "sentimiento": "Sentiment engines",
+    "senal_texto": "Text signal",
+    "clustering_carteras": "Portfolio clustering",
+    "clustering_activos": "Asset clustering",
+    "grafo_correlacion": "Correlation graph",
+    "series_tiempo": "Time series",
+    "interpretabilidad": "Interpretability and monitoring"
   },
   "shell": {
     "datos": "Data:",
@@ -166,7 +175,15 @@
       "portafolios": "Synthetic data · simulated results",
       "backtesting": "Backtesting on synthetic history · past performance does not guarantee future results",
       "leaderboard": "Synthetic data · fictional sample league",
-      "recomendaciones": "Synthetic data · educational recommendations · Not investment advice"
+      "recomendaciones": "Synthetic data · educational recommendations · Not investment advice",
+      "noticias": "This module always shows the real data published by the group's pipeline.",
+      "sentimiento": "This module always shows the real data published by the group's pipeline.",
+      "senal_texto": "This module always shows the real data published by the group's pipeline.",
+      "clustering_carteras": "This module always shows the real data published by the group's pipeline.",
+      "clustering_activos": "This module always shows the real data published by the group's pipeline.",
+      "grafo_correlacion": "This module always shows the real data published by the group's pipeline.",
+      "series_tiempo": "This module always shows the real data published by the group's pipeline.",
+      "interpretabilidad": "This module always shows the real data published by the group's pipeline."
     },
     "real": {
       "global": "Real Yahoo Finance data as of the {fecha} close, downloaded with yfinance (a project not affiliated with Yahoo) for educational purposes; it may be delayed or contain errors. Models trained by the system’s Python pipeline. Not investment advice.",
@@ -1704,5 +1721,50 @@
     "como_ios": "On iPhone or iPad (Safari): Share → Add to Home Screen.",
     "sin_conexion_explica": "Offline, it opens what was last saved and a banner says how old the data is. Camera models are not saved.",
     "instalar_cancelado": "The app was not installed."
+  },
+  "tg15": {
+    "aviso_educativo": "Group D module with real data from the group's pipeline. Educational material: not investment advice.",
+    "sin_datos": "No data yet: {archivo} is missing from data_real. It is generated in the next pipeline run.",
+    "en_construccion": "Module under construction."
+  },
+  "noticias": {
+    "titulo_pagina": "News and quality · Ernesto Investing AI",
+    "titulo": "News and quality",
+    "sub": "News from several sources about the group's assets and the coverage quality of each one."
+  },
+  "sentimiento": {
+    "titulo_pagina": "Sentiment engines · Ernesto Investing AI",
+    "titulo": "Sentiment engines",
+    "sub": "Five sentiment engines compared with the label each message's author set."
+  },
+  "senal_texto": {
+    "titulo_pagina": "Text signal · Ernesto Investing AI",
+    "titulo": "Text signal",
+    "sub": "Probability that what is written about each asset is bullish, against the universe median."
+  },
+  "clustering_carteras": {
+    "titulo_pagina": "Portfolio clustering · Ernesto Investing AI",
+    "titulo": "Portfolio clustering",
+    "sub": "Is a portfolio really diversified? Send it to the clustering module and compare the system's portfolios."
+  },
+  "clustering_activos": {
+    "titulo_pagina": "Asset clustering · Ernesto Investing AI",
+    "titulo": "Asset clustering",
+    "sub": "Groups of assets that move together, with hierarchical clustering and K-means, against grouping by sector."
+  },
+  "grafo_correlacion": {
+    "titulo_pagina": "Correlation graph · Ernesto Investing AI",
+    "titulo": "Correlation graph",
+    "sub": "Network of assets linked by their correlation, with centrality, against a random network of the same density."
+  },
+  "series_tiempo": {
+    "titulo_pagina": "Time series · Ernesto Investing AI",
+    "titulo": "Time series",
+    "sub": "Forecast with its band for the group's assets, against persistence."
+  },
+  "interpretabilidad": {
+    "titulo_pagina": "Interpretability and monitoring · Ernesto Investing AI",
+    "titulo": "Interpretability and monitoring",
+    "sub": "What the model uses to decide and whether it can be trusted today, with a monitoring traffic light."
   }
 }

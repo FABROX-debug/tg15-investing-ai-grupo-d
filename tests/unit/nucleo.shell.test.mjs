@@ -11,7 +11,7 @@ const es = JSON.parse(leer("locales", "es-PE.json"));
 
 test("la barra lateral agrupa las páginas en los bloques de la Spec G.4, en ese orden", () => {
   // Recomendaciones es el bloque nuevo de la Spec W14 (G.4), entre Modelos y Cartera
-  assert.deepEqual(NAVEGACION.map(b => b[0]), ["mercado", "vigilancia", "modelos", "recomendaciones", "cartera", "operacion", "cuenta"]);
+  assert.deepEqual(NAVEGACION.map(b => b[0]), ["mercado", "vigilancia", "modelos", "recomendaciones", "texto", "cartera", "operacion", "cuenta"]);
   for (const [bloque] of NAVEGACION) assert.ok(es.nav["bloque_" + bloque], "falta nav.bloque_" + bloque);
 });
 

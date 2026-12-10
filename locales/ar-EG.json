@@ -63,7 +63,16 @@
     "ayuda": "المساعدة",
     "acerca": "حول النظام",
     "recomendaciones": "التوصيات",
-    "bloque_recomendaciones": "التوصيات"
+    "bloque_recomendaciones": "التوصيات",
+    "bloque_texto": "Text",
+    "noticias": "News and quality",
+    "sentimiento": "Sentiment engines",
+    "senal_texto": "Text signal",
+    "clustering_carteras": "Portfolio clustering",
+    "clustering_activos": "Asset clustering",
+    "grafo_correlacion": "Correlation graph",
+    "series_tiempo": "Time series",
+    "interpretabilidad": "Interpretability and monitoring"
   },
   "shell": {
     "datos": "البيانات:",
@@ -182,7 +191,15 @@
       "portafolios": "بيانات اصطناعية · نتائج محاكاة",
       "backtesting": "اختبار تاريخي على تاريخ اصطناعي · الأداء السابق لا يضمن النتائج المستقبلية",
       "leaderboard": "بيانات اصطناعية · دوري وهمي للتوضيح",
-      "recomendaciones": "بيانات اصطناعية · توصيات تعليمية · ليست نصيحة استثمارية"
+      "recomendaciones": "بيانات اصطناعية · توصيات تعليمية · ليست نصيحة استثمارية",
+      "noticias": "This module always shows the real data published by the group's pipeline.",
+      "sentimiento": "This module always shows the real data published by the group's pipeline.",
+      "senal_texto": "This module always shows the real data published by the group's pipeline.",
+      "clustering_carteras": "This module always shows the real data published by the group's pipeline.",
+      "clustering_activos": "This module always shows the real data published by the group's pipeline.",
+      "grafo_correlacion": "This module always shows the real data published by the group's pipeline.",
+      "series_tiempo": "This module always shows the real data published by the group's pipeline.",
+      "interpretabilidad": "This module always shows the real data published by the group's pipeline."
     },
     "real": {
       "global": "بيانات حقيقية من Yahoo Finance عند إغلاق {fecha}، نُزّلت باستخدام yfinance (مشروع غير تابع لـ Yahoo) لأغراض تعليمية؛ قد تتأخر أو تحتوي أخطاء. النماذج درّبها الفريق A. ليست نصيحة استثمارية.",
@@ -1840,5 +1857,50 @@
     "como_ios": "على iPhone أو iPad (Safari): مشاركة ← إضافة إلى الشاشة الرئيسية.",
     "sin_conexion_explica": "دون اتصال يفتح آخر ما حُفظ، ويوضح شريط تاريخ البيانات. لا تُحفظ نماذج الكاميرا.",
     "instalar_cancelado": "لم يُثبَّت التطبيق."
+  },
+  "tg15": {
+    "aviso_educativo": "Group D module with real data from the group's pipeline. Educational material: not investment advice.",
+    "sin_datos": "No data yet: {archivo} is missing from data_real. It is generated in the next pipeline run.",
+    "en_construccion": "Module under construction."
+  },
+  "noticias": {
+    "titulo_pagina": "News and quality · Ernesto Investing AI",
+    "titulo": "News and quality",
+    "sub": "News from several sources about the group's assets and the coverage quality of each one."
+  },
+  "sentimiento": {
+    "titulo_pagina": "Sentiment engines · Ernesto Investing AI",
+    "titulo": "Sentiment engines",
+    "sub": "Five sentiment engines compared with the label each message's author set."
+  },
+  "senal_texto": {
+    "titulo_pagina": "Text signal · Ernesto Investing AI",
+    "titulo": "Text signal",
+    "sub": "Probability that what is written about each asset is bullish, against the universe median."
+  },
+  "clustering_carteras": {
+    "titulo_pagina": "Portfolio clustering · Ernesto Investing AI",
+    "titulo": "Portfolio clustering",
+    "sub": "Is a portfolio really diversified? Send it to the clustering module and compare the system's portfolios."
+  },
+  "clustering_activos": {
+    "titulo_pagina": "Asset clustering · Ernesto Investing AI",
+    "titulo": "Asset clustering",
+    "sub": "Groups of assets that move together, with hierarchical clustering and K-means, against grouping by sector."
+  },
+  "grafo_correlacion": {
+    "titulo_pagina": "Correlation graph · Ernesto Investing AI",
+    "titulo": "Correlation graph",
+    "sub": "Network of assets linked by their correlation, with centrality, against a random network of the same density."
+  },
+  "series_tiempo": {
+    "titulo_pagina": "Time series · Ernesto Investing AI",
+    "titulo": "Time series",
+    "sub": "Forecast with its band for the group's assets, against persistence."
+  },
+  "interpretabilidad": {
+    "titulo_pagina": "Interpretability and monitoring · Ernesto Investing AI",
+    "titulo": "Interpretability and monitoring",
+    "sub": "What the model uses to decide and whether it can be trusted today, with a monitoring traffic light."
   }
 }
