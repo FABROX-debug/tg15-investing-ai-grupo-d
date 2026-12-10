@@ -27,7 +27,7 @@
   }
 
   function pintar(d) {
-    const caja = document.getElementById("contenido");
+    const caja = document.getElementById("tg15-cuerpo");
     if (!d) { caja.innerHTML = `<p class="mut">${esc(t("tg15.sin_datos", { archivo: ARCHIVO }))}</p>`; return; }
     const r = d.resumen;
     let h = TG.kpis([

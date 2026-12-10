@@ -872,7 +872,7 @@ details.faq > summary { font-weight: 600; min-height: 2.25rem; display: flex; al
 details.faq > p { margin: .4rem 0 0; }
 
 /* ───────────── TG15 Grupo D: páginas de texto, modelos del curso y clustering de carteras ───────────── */
-main > .card + .card, #contenido > .card + .card { margin-top: 1rem; }
+main > .card + .card, #tg15-cuerpo > .card + .card { margin-top: 1rem; }
 .tg15-tabla { overflow-x: auto; max-width: 100%; }
 .tg15-tabla table { min-width: 100%; }
 .tg15-tabla caption { text-align: start; font-weight: 600; padding: .25rem 0 .4rem; }

@@ -3,6 +3,8 @@
 Plan del proyecto final de Minería de Datos (Tema 15). Aquí está quién hace qué, para cuándo y cómo se entrega.
 Cada integrante tiene una ficha en [`tareas/`](tareas/). Lee la tuya completa antes de empezar: dice qué archivos te tocan, qué entregas, qué preguntas respondes y qué dices en el video.
 
+> **Cambio de reparto (10-dic-2026).** El sistema completo (pipeline, páginas, pruebas, informe y diagramas) lo construyó Fabrizio con asistencia de IA, declarada en [`entrega/TG15_GrupoD/hpe/registro_IA.md`](entrega/TG15_GrupoD/hpe/registro_IA.md). Cada integrante **estudia su parte y la expone en el video**: lo que debe decir, con las cifras, está en [`GUION_POR_PERSONA.md`](GUION_POR_PERSONA.md). Las fichas de [`tareas/`](tareas/) sirven ahora como guía de estudio de cada parte.
+
 ## Enlaces
 
 | Qué | Dónde |

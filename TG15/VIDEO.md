@@ -29,15 +29,18 @@ Pesos de la rúbrica del video: arquitectura 40 %, demo operando el sitio 40 % y
 | 2:00–2:40 | **Franco** | 2 · Demo: noticias y calidad | `noticias.html` | Fuentes usadas, la nueva y la que falló. Tabla de calidad: un activo en «baja confianza». Cuántos documentos quitó la regla de casi duplicados. |
 | 2:40–3:20 | **Leonardo** | 2 · Demo: señal de texto | `senal_texto.html` | Señal de cada activo frente a la mediana 0,5. AUC con intervalo y tasa base. Cuánto cae el AUC sin las palabras del activo. Sin validación prospectiva todavía. |
 | 3:20–4:00 | **Kevin** | 2 · Demo: recomendación con fuerza | `recomendaciones.html` | Regla de 4 señales. Un activo con su fuerza («3 de 4»). Cuántos cambiaron con el texto. Qué dijo la permutación. |
-| 4:00–5:00 | **Hilton** | 2 · Demo: «Enviar» y «Comparar» | `clustering_carteras.html` | Elige Agresivo → «Enviar al módulo de clustering» → dendrograma y dos métricas → «Comparar las 4 carteras» → cuál está más concentrada → descarga del `.txt`. |
+| 4:00–5:00 | **Hilton** | 2 · Demo: «Enviar» y «Comparar» | `clustering_carteras.html` | Elige Agresivo → «Enviar» → métricas y grupos → «Comparar las carteras» (las 4 del sistema y la quinta del grupo) → cuál está más concentrada → «Descargar reporte (.txt)». |
 | 5:00–6:00 | **Yosef** | 2 · Demo: modelos T9 y T11 | `clustering_activos.html` y `grafo_correlacion.html` | Grupos de activos frente a sectores (ARI). Activo más central y comparación con la red aleatoria. |
 | 6:00–7:00 | **Jhan** | 3 · Honestidad: pronósticos | `series_tiempo.html` y `regresion.html` | Qué modelos no le ganan a la persistencia y por qué es normal. El sistema no afirma predecir precios. |
 | 7:00–8:00 | **Leslie** | 3 · Honestidad: modelos y límites | `interpretabilidad.html` y la tabla de modelos del informe | Semáforo de monitoreo. Qué modelos superan su referencia y cuáles no. Cuál faltó y por qué. Falta validación prospectiva: hacen falta semanas de historial diario. |
-| 8:00–9:00 | **Fabrizio** | 4 · Reparto y aprendizajes | Tabla del reparto (`TG15/README.md`) | Quién hizo qué, en una frase. Un aprendizaje del grupo. «Este sistema es educativo y no es asesoría de inversión». |
+| 8:00–9:00 | **Fabrizio** | 4 · Reparto y aprendizajes | Tabla del reparto (`TG15/README.md`) | Reparto real: Fabrizio programó el sistema con asistencia de IA (declarada en `hpe/`) y cada integrante estudió y expone una parte. Un aprendizaje del grupo. «Este sistema es educativo y no es asesoría de inversión». |
 
 La especificación sugiere 2 minutos de arquitectura, 4 de demo, 2 de honestidad y 1 de reparto. El guion cumple eso: Yosef suma un minuto a la demo y el total queda en 9.
 
 ## Cómo preparar tu parte
+
+**Qué decir, con las cifras:** [`GUION_POR_PERSONA.md`](GUION_POR_PERSONA.md).
+
 
 1. Escribe en 4 o 5 puntos lo que vas a decir. **No leas un texto**: se nota y baja la claridad.
 2. Ten abiertas, antes de empezar, las páginas del sitio publicado que vas a mostrar, en pestañas, con el zoom del navegador al 110–125 %.

@@ -69,7 +69,7 @@
   }
 
   function pintar(datos) {
-    const caja = document.getElementById("contenido");
+    const caja = document.getElementById("tg15-cuerpo");
     if (!datos || !datos.c13 || !datos.c04 || !C) { caja.innerHTML = `<p class="mut">${esc(t("tg15.sin_datos", { archivo: ARCHIVO }))}</p>`; return; }
     D = datos;
     const res = D.c13.resumen;

@@ -15,7 +15,7 @@
   const t = EIA.t, esc = EIA.esc, TG = global.TG15;
 
   function pintar(d) {
-    const caja = document.getElementById("contenido");
+    const caja = document.getElementById("tg15-cuerpo");
     if (!d || !d.modelo) { caja.innerHTML = `<p class="mut">${esc(t("tg15.sin_datos", { archivo: ARCHIVO }))}</p>`; return; }
     const m = d.modelo, ig = d.integracion, azar = incluyeAzar(m.auc_ic95);
     let h = TG.kpis([

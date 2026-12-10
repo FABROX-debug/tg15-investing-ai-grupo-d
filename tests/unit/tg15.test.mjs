@@ -49,6 +49,7 @@ test("páginas TG15: cada una carga su módulo y la librería común antes de co
     assert.ok(h.indexOf("js/lib/tg15.js") < h.indexOf("js/common.js"), p);
     assert.match(h, new RegExp(`<script src="js/${p}.js"></script>`));
     assert.match(h, /data-i18n="tg15\.aviso_educativo"/, p + ": aviso educativo");
+    assert.match(h, /<div id="tg15-cuerpo"/, p + ": contenedor propio (main ya es #contenido)");
     const m = require(`../../js/${p}.js`);
     assert.match(m.ARCHIVO, /^1[1-7]_[a-z_]+\.json$/, p);
   }

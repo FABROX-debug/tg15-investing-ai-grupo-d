@@ -117,20 +117,26 @@ skinparam ActivityDiamondBorderColor black
 skinparam ActivityBarColor black
 skinparam ActorBorderColor black
 skinparam ClassAttributeIconSize 0
-title Actividades — Misión 1: Módulo de noticias de varias fuentes
+title Actividades — Misión 1 (Grupo D): noticias de varias fuentes y su calidad
 
 start
-:Elegir al menos 5 fuentes\n(RSS y APIs públicas);
-:Escribir consultas con variantes\ndel nombre de cada activo;
-:Extraer y guardar enlace y fecha;
-if (¿La fuente responde\ncon error 429 o 403?) then (sí)
-    :Esperar, reducir la frecuencia\no descartarla y documentarlo;
+:Leer robots.txt de las fuentes nuevas\n(Mining.com RSS, Nasdaq RSS);
+:Consultar las fuentes para los 10 activos del grupo\n(RSS, APIs públicas y StockTwits);
+if (¿La fuente falla?\n(error 429, 403 o tiempo agotado)) then (sí)
+    #FFE0E0:«fuente falla»: registrar fuente, consulta y error\ny seguir con las demás;
 else (no)
-    :Continuar;
+    :Guardar título, enlace, fecha y fuente;
 endif
-:Deduplicar por título normalizado;
-:Medir cobertura por activo y por fuente;
-:Escribir el CSV con el contrato\nde columnas;
+:Guardar los documentos crudos;
+:Deduplicar por título normalizado (regla de la guía);
+:Quitar casi duplicados: coseno > 0,9\nsobre TF-IDF sin min_df, por activo;
+:Medir por activo: documentos, fuentes,\n% de repetición y % de los últimos 7 días;
+if (¿Menos de 20 documentos únicos?) then (sí)
+    #FFF3C4:Marcar «baja confianza»;
+else (no)
+    :Marcar «suficiente»;
+endif
+:Escribir 11_noticias_calidad.json\ny la página Noticias y calidad;
 stop
 
 @enduml

@@ -1,0 +1,15 @@
+TG15 11_noticias_calidad.json listo en 0.92 s
+TG15 12_senal_texto.json listo en 0.02 s
+TG15 13_clustering_carteras.json listo en 0.04 s
+TG15 14_clustering_activos.json listo en 0.18 s
+TG15 15_series_tiempo.json listo en 17.15 s
+TG15 16_grafo_correlacion.json listo en 0.48 s
+TG15 17_interpretabilidad.json listo en 6.85 s
+validados: 7 archivos · {'noticias': 0.92, 'senal': 0.02, 'carteras': 0.04, 't09': 0.18, 't10': 17.15, 't11': 0.48, 't14': 6.85}
+  11_noticias_calidad.json: 5.7 KB
+  12_senal_texto.json: 8.1 KB
+  13_clustering_carteras.json: 5.7 KB
+  14_clustering_activos.json: 5.9 KB
+  15_series_tiempo.json: 37.5 KB
+  16_grafo_correlacion.json: 7.7 KB
+  17_interpretabilidad.json: 6.4 KB

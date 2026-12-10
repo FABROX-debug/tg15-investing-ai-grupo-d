@@ -15,7 +15,7 @@
   const t = EIA.t, esc = EIA.esc, TG = global.TG15;
 
   function pintar(d) {
-    const caja = document.getElementById("contenido");
+    const caja = document.getElementById("tg15-cuerpo");
     if (!d || !d.motores) { caja.innerHTML = `<p class="mut">${esc(t("tg15.sin_datos", { archivo: ARCHIVO }))}</p>`; return; }
     const m = d.motores, origen = Object.entries(m.origen_mensajes).map(([k, v]) => `${k}: ${EIA.fmt.ent(v)}`).join(" · ");
     let h = TG.kpis([
