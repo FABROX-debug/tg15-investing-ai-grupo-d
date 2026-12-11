@@ -48,7 +48,7 @@ HTML = """<!doctype html>
 <h1 data-i18n="{id}.titulo">{titulo}</h1>
 <p class="sub" data-i18n="{id}.sub">{sub}</p>
 <p class="aviso" role="note"></p><!-- hueco del aviso: lo llena js/common.js -->
-<div id="contenido" aria-live="polite"></div>
+<div id="tg15-cuerpo" aria-live="polite"></div>
 <p class="mut" data-i18n="tg15.aviso_educativo">{aviso}</p>
 <script src="js/{id}.js"></script>
 </main></body></html>
@@ -67,7 +67,7 @@ JS = """/* {titulo} ({id}.html) — TG15 Grupo D. Lee data_real/{json} (siempre 
   const t = EIA.t, esc = EIA.esc;
 
   function pintar(d) {{
-    const caja = document.getElementById("contenido");
+    const caja = document.getElementById("tg15-cuerpo");
     if (!d) {{ caja.innerHTML = `<p class="mut">${{esc(t("tg15.sin_datos", {{ archivo: ARCHIVO }}))}}</p>`; return; }}
     caja.innerHTML = `<p class="mut">${{esc(t("tg15.en_construccion"))}}</p>`;
   }}

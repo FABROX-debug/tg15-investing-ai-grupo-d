@@ -127,26 +127,38 @@ skinparam ActivityDiamondBorderColor black
 skinparam ActivityBarColor black
 skinparam ActorBorderColor black
 skinparam ClassAttributeIconSize 0
-title Componentes — Misión 2: Motores de sentimiento y señal de texto
+title Componentes — Misión 2 (Grupo D): cinco motores, señal de texto y validación prospectiva
 
-component "CSV de documentos" as CSV
+component "Titulares únicos\n(Misión 1)" as CSV
+component "StockTwits etiquetados\n(grupo + respaldo del profesor)" as ST
 component "VADER" as V
 component "Loughran-McDonald" as L
-component "FinBERT\n(Hugging Face)" as F
-component "LLM libre o API\n(opcional)" as LL
-component "Evaluador contra\netiquetas reales" as EV
-component "Clasificador\n(probabilidad 0 a 1)" as CL
-file "senal_texto.json" as J
+component "FinBERT\n(ProsusAI)" as F
+component "LLM libre\n(Qwen2.5-0.5B-Instruct)" as LL
+component "«quinto motor»\nTwitter-RoBERTa\n(cardiffnlp)" as R5 #E8F0FF
+component "Evaluador contra la etiqueta\ndel autor (tasa base)" as EV
+component "Clasificador de texto\n(regresión logística,\ndivisión cronológica)" as CL
+component "Encogimiento\nK = 3, 10 y 30" as K
+component "Registro de validación\nprospectiva" as RV #E8F0FF
+file "12_senal_texto.json" as J
+folder "data_real/historial_senal/\nAAAA-MM-DD.json" as H
 
-CSV --> V
-CSV --> L
-CSV --> F
-CSV --> LL
+ST --> V
+ST --> L
+ST --> F
+ST --> LL
+ST --> R5
 V --> EV
 L --> EV
 F --> EV
 LL --> EV
-EV --> CL : motor y características elegidos
-CL --> J
+R5 --> EV
+EV --> CL : motor recomendado\ny léxicos
+ST --> CL : entrenamiento 70 % / prueba 30 %
+CSV --> CL : titulares a puntuar
+CL --> K
+K --> J
+J --> RV
+RV --> H : instantánea diaria
 
 @enduml

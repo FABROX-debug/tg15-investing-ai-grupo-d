@@ -14,7 +14,7 @@ const PAGINAS = ["index.html", "activo.html", "comparador.html", "watchlist.html
 const CODIGO = ["css/styles.css", "js/common.js", "js/dashboard.js", "js/activo.js", "js/comparador.js", "js/watchlist.js", "js/ordenes.js",
   "js/clasificacion.js", "js/regresion.js", "js/recomendaciones.js", "js/optimizador.js", "js/portafolios.js", "js/backtesting.js",
   "js/trading.js", "js/leaderboard.js", "js/perfil.js", "js/configuracion.js", "js/ayuda.js", "js/acerca.js", "js/no-encontrada.js",
-  "js/lib/almacen.js", "js/lib/backtest.js", "js/lib/estadistica.js", "js/lib/i18n-calidad.js", "js/lib/markowitz.js", "js/lib/mercado.js",
+  "js/lib/almacen.js", "js/lib/backtest.js", "js/lib/estadistica.js", "js/lib/i18n-calidad.js", "js/lib/tg15.js", "js/lib/clustering_core.js", "js/lib/markowitz.js", "js/lib/mercado.js",
   "js/lib/nsga2.js", "js/lib/nsga3.js", "js/lib/prng.js", "js/lib/senales.js", "js/lib/simplex.js",
   "js/a11y/panel.js", "js/a11y/voz.js", "js/a11y/sonificacion.js", "js/workers/backtest.worker.js", "js/workers/optimizador.worker.js", "js/noticias.js", "js/sentimiento.js", "js/senal_texto.js", "js/clustering_carteras.js", "js/clustering_activos.js", "js/grafo_correlacion.js", "js/series_tiempo.js", "js/interpretabilidad.js"];
 const RECURSOS = ["manifest.webmanifest", "assets/iconos.svg", "assets/app/icono-192.png", "assets/app/icono-512.png",

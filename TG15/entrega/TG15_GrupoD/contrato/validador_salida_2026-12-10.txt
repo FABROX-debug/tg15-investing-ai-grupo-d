@@ -1,0 +1,1 @@
+validar_tg15 sobre TG15/salida_local (corrida 2026-12-10): 7 archivos validados sin errores

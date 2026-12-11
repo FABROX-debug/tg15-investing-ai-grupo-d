@@ -870,3 +870,37 @@ button.peligro:hover { background: var(--dn-1); color: var(--dn-t); }
 details.faq { border-top: 1px solid var(--bd); padding: .5rem 0; }
 details.faq > summary { font-weight: 600; min-height: 2.25rem; display: flex; align-items: center; }
 details.faq > p { margin: .4rem 0 0; }
+
+/* ───────────── TG15 Grupo D: páginas de texto, modelos del curso y clustering de carteras ───────────── */
+main > .card + .card, #tg15-cuerpo > .card + .card { margin-top: 1rem; }
+.tg15-tabla { overflow-x: auto; max-width: 100%; }
+.tg15-tabla table { min-width: 100%; }
+.tg15-tabla caption { text-align: start; font-weight: 600; padding: .25rem 0 .4rem; }
+.tg15-tabla tr.tg15-grupo > * { font-weight: 700; }
+.tg15-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .5rem; margin: 0 0 .75rem; }
+.tg15-kpis > div { border: 1px solid var(--bd); border-radius: var(--r-2); padding: .5rem .7rem; }
+.tg15-kpis dt { font-size: .82rem; color: var(--mut, inherit); }
+.tg15-kpis dd { margin: .15rem 0 0; font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tg15-estado { font-weight: 600; white-space: nowrap; }
+.tg15-bueno { color: var(--up); }
+.tg15-medio { color: var(--warn); }
+.tg15-alerta { color: var(--dn); }
+.tg15-info { color: inherit; }
+.tg15-svg { width: 100%; height: auto; max-width: 760px; display: block; }
+.tg15-svg .tg15-eje { font-size: 11px; fill: currentColor; }
+.tg15-svg .tg15-fuerte { font-weight: 700; }
+.tg15-svg .tg15-barra { fill: #3a6ea5; }
+.tg15-svg .tg15-barra-b { fill: #9a6b1f; }
+.tg15-svg .tg15-ref { stroke: var(--dn); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.tg15-svg .tg15-rama { fill: none; stroke: currentColor; stroke-width: 1.2; }
+.tg15-svg .tg15-linea { fill: none; stroke: #3a6ea5; stroke-width: 1.8; }
+.tg15-svg .tg15-linea-b { fill: none; stroke: var(--dn); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.tg15-svg .tg15-banda { fill: #3a6ea5; opacity: .18; }
+.tg15-svg .tg15-arista { stroke: #888; stroke-opacity: .55; }
+.tg15-svg .tg15-nodo { fill: #3a6ea5; stroke: var(--panel); stroke-width: 1.5; }
+.tg15-svg .tg15-nodo-grupo { fill: #9a6b1f; }
+.tg15-controles { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: end; margin-bottom: .75rem; }
+.tg15-pesos { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .35rem .75rem; margin: .5rem 0; }
+.tg15-pesos label { display: flex; justify-content: space-between; gap: .4rem; align-items: center; }
+.tg15-pesos input { width: 4.5rem; }
+.tg15-lista { margin: .25rem 0; padding-inline-start: 1.2rem; }

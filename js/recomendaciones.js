@@ -4,6 +4,9 @@
      1) consenso de los clasificadores (05): más votos SUBE que BAJA (empate: probabilidad media ≥ EIA.K.UMBRAL_SENAL);
      2) regresión a 30 sesiones (06): la mediana del ensamble frente al último precio;
      3) tendencia del último mes (10): variación de 1 mes mayor que cero.
+   TG15 Grupo D (Misión 3A): en modo real, los activos del grupo suman una cuarta señal, la de texto (12): SUBE si la
+   probabilidad encogida (K principal) supera la mediana 0,5. Con cuatro señales: SUBE con 3 o 4, BAJA con 0 o 1, y con
+   2 a 2 decide la de los clasificadores. Si falta el archivo 12 o el activo no tiene señal de texto, rige la regla de tres.
    Fuerza: alta si coinciden las tres y la banda p10–p90 no incluye el precio actual; media si coinciden tres con la
    banda que lo incluye, o dos sin ella; baja si coinciden dos y la banda incluye el precio.
    El perfil de riesgo (Perfil) solo agrega una advertencia por volatilidad; nunca cambia la dirección. Los umbrales se
@@ -16,15 +19,18 @@
   const E = (global.EIALib && global.EIALib.estadistica) || require("./lib/estadistica.js");
   const ARCHIVOS = { c10: "10_dashboard_mercado.json", c05: "05_clasificadores_binarios.json", c06: "06_regresores_precio_30d.json" };
   const SENALES = ["clasificadores", "regresion", "tendencia"];
-  const ARCHIVO_SENAL = { clasificadores: "05", regresion: "06", tendencia: "10" };
+  const ARCHIVO_SENAL = { clasificadores: "05", regresion: "06", tendencia: "10", texto: "12" };
+  const ARCHIVO_TEXTO = "12_senal_texto.json";
+  const MEDIANA_TEXTO = 0.5;
   const FUERZAS = ["alta", "media", "baja"];
   const ESTADOS = ["pendientes", "aceptadas", "descartadas"];
 
   /* ═════════════ Modelo de vista (puro) ═════════════ */
 
   const ultimo = a => a[a.length - 1];
-  /** Las tres señales de un activo, en el orden de SENALES; cada una es null si su archivo no trae el activo. */
-  function senales(ticker, c05, c06, c10) {
+  /** Las señales de un activo, en el orden de SENALES (más la de texto si c12 la trae); cada una es null si su archivo
+      no trae el activo. */
+  function senales(ticker, c05, c06, c10, c12) {
     const p = c05 && c05.predicciones && c05.predicciones[ticker];
     const r = c06 && c06.predicciones && c06.predicciones[ticker];
     const a = (c10 || []).find(x => x.ticker === ticker);
@@ -38,17 +44,24 @@
       regr = { id: "regresion", mediana, p10, p90, precio, retorno: r.retorno_proyectado_30d_pct, cruza: p10 <= precio && precio <= p90, dir: mediana > precio ? "SUBE" : "BAJA" };
     }
     const tend = a && Number.isFinite(a.var_1m_pct) ? { id: "tendencia", variacion: a.var_1m_pct, dir: a.var_1m_pct > 0 ? "SUBE" : "BAJA" } : null;
-    return [clasif, regr, tend];
+    const st = c12 && Array.isArray(c12.senal_por_activo) ? c12.senal_por_activo.find(x => x.ticker === ticker) : null;
+    const k = c12 && c12.k_principal ? "prob_k" + c12.k_principal : "prob_k10";
+    const texto = st && Number.isFinite(st[k]) ? { id: "texto", prob: st[k], docs: st.documentos, dir: st[k] > MEDIANA_TEXTO ? "SUBE" : "BAJA" } : null;
+    return texto ? [clasif, regr, tend, texto] : [clasif, regr, tend];
   }
   /** Aplica la regla. Devuelve {direccion: "SUBE" | "BAJA" | null, fuerza, aFavor, enContra, cruza}. direccion es null
       (sin recomendación, nunca «mantener») si hay menos de dos señales o si las dos disponibles se contradicen. */
   function recomendar(lista) {
     const s = lista.filter(Boolean), sube = s.filter(x => x.dir === "SUBE").length, baja = s.length - sube;
-    if (s.length < 2 || sube === baja) return { direccion: null, fuerza: null, aFavor: [], enContra: [], disponibles: s.length };
-    const direccion = sube > baja ? "SUBE" : "BAJA";
+    const clasif = s.find(x => x.id === "clasificadores");
+    // Cuatro señales y empate 2 a 2: decide la de los clasificadores (Misión 3A del Grupo D)
+    const desempate = s.length === 4 && sube === baja && clasif ? clasif.dir : null;
+    if (s.length < 2 || (sube === baja && !desempate)) return { direccion: null, fuerza: null, aFavor: [], enContra: [], disponibles: s.length };
+    const direccion = desempate || (sube > baja ? "SUBE" : "BAJA");
     const aFavor = s.filter(x => x.dir === direccion), enContra = s.filter(x => x.dir !== direccion);
     const regr = s.find(x => x.id === "regresion"), cruza = regr ? regr.cruza : true; // sin regresión no se descarta la incertidumbre
-    const fuerza = aFavor.length === 3 ? (cruza ? "media" : "alta") : (cruza ? "baja" : "media");
+    const todas = aFavor.length === s.length && s.length >= 3;
+    const fuerza = desempate ? "baja" : todas ? (cruza ? "media" : "alta") : (cruza ? "baja" : "media");
     return { direccion, fuerza, aFavor, enContra, cruza, disponibles: s.length };
   }
   /** Umbrales de volatilidad por perfil, derivados del universo: Conservador hasta el primer tercio, Moderado hasta el
@@ -69,7 +82,7 @@
   function modeloVista(D, decisiones, corte, filtro, nivel) {
     const umbrales = umbralesPerfil(D.c10), dec = decisiones || {};
     const todas = D.c10.map(a => {
-      const s = senales(a.ticker, D.c05, D.c06, D.c10), rec = recomendar(s);
+      const s = senales(a.ticker, D.c05, D.c06, D.c10, D.c12), rec = recomendar(s);
       return { ticker: a.ticker, nombre: a.nombre, grupo: a.grupo, vol: a.volatilidad_anual_pct, senales: s, rec,
         estado: estadoDe(dec[a.ticker], corte), decision: dec[a.ticker] || null, fueraPerfil: fueraDePerfil(a.volatilidad_anual_pct, nivel, umbrales) };
     }).filter(x => x.rec.direccion);
@@ -79,7 +92,7 @@
     return { tarjetas, cuentas, umbrales, sinRecomendacion: D.c10.length - todas.length };
   }
 
-  const Recomendaciones = { senales, recomendar, umbralesPerfil, fueraDePerfil, estadoDe, modeloVista, SENALES, FUERZAS, ESTADOS, ARCHIVOS };
+  const Recomendaciones = { senales, recomendar, umbralesPerfil, fueraDePerfil, estadoDe, modeloVista, SENALES, FUERZAS, ESTADOS, ARCHIVOS, ARCHIVO_TEXTO, MEDIANA_TEXTO };
   if (typeof module !== "undefined" && module.exports) module.exports = Recomendaciones;
   if (typeof document === "undefined") return;
   global.Recomendaciones = Recomendaciones;
@@ -105,6 +118,7 @@
   function textoSenal(s) {
     if (s.id === "clasificadores") return t("recomendaciones.senal_clasificadores", { sube: s.sube, baja: s.baja, n: s.sube + s.baja, prob: EIA.fmt.prob(s.prob) });
     if (s.id === "regresion") return t("recomendaciones.senal_regresion", { mediana: EIA.fmt.usd(s.mediana), precio: EIA.fmt.usd(s.precio), retorno: EIA.fmt.pct(s.retorno) });
+    if (s.id === "texto") return t("recomendaciones.senal_texto", { prob: EIA.fmt.prob(s.prob, 3), mediana: EIA.fmt.prob(MEDIANA_TEXTO), docs: s.docs });
     return t("recomendaciones.senal_tendencia", { variacion: EIA.fmt.pct(s.variacion) });
   }
   const chipFuerza = f => `<span class="chip chip-conf" data-fuerza="${esc(f)}"><span aria-hidden="true">${{ alta: "●●●", media: "●●○", baja: "●○○" }[f]}</span> ${esc(t("recomendaciones.fuerza_" + f))}</span>`;
@@ -115,7 +129,8 @@
       : t("recomendaciones.perfil_sin");
     $("#regla").innerHTML = `<details class="regla"${EIA.estado.get("eia_reco_regla") === false ? "" : " open"}><summary>${esc(t("recomendaciones.regla_titulo"))}</summary>
 <ol class="regla-lista">${SENALES.map(id => `<li>${esc(t("recomendaciones.regla_" + id, { umbral: EIA.fmt.prob(EIA.K.UMBRAL_SENAL), archivo: ARCHIVO_SENAL[id], h: D.h }))}</li>`).join("")}</ol>
-<p>${esc(t("recomendaciones.regla_decision"))}</p>
+${D.c12 ? `<p>${esc(t("recomendaciones.regla_texto", { archivo: ARCHIVO_SENAL.texto, mediana: EIA.fmt.prob(MEDIANA_TEXTO) }))} <a href="senal_texto.html">${esc(t("nav.senal_texto"))}</a></p>` : ""}
+<p>${esc(t("recomendaciones.regla_decision"))}${D.c12 ? " " + esc(t("recomendaciones.regla_cuatro")) : ""}</p>
 <p>${esc(t("recomendaciones.regla_fuerza", { h: D.h }))}</p>
 <p>${esc(t("recomendaciones.regla_perfil", { conservador: pct(u.Conservador), moderado: pct(u.Moderado) }))} ${esc(perfil)}${nivel ? "" : ` <a href="perfil.html#h-riesgo">${esc(t("recomendaciones.perfil_completar"))}</a>`}</p>
 ${mv.sinRecomendacion ? `<p class="mut">${esc(t("recomendaciones.sin_recomendacion", { n: mv.sinRecomendacion }))}</p>` : ""}</details>`;
@@ -126,7 +141,7 @@ ${mv.sinRecomendacion ? `<p class="mut">${esc(t("recomendaciones.sin_recomendaci
     const r = x.rec, sube = r.direccion === "SUBE", tk = encodeURIComponent(x.ticker), regr = x.senales[1];
     const lineas = x.senales.filter(Boolean).map(s => `<li class="${s.dir === r.direccion ? "a-favor" : "en-contra"}">${EIA.ui.chipSenal(s.dir)} <span><strong>${esc(t("recomendaciones.nombre_" + s.id, { h: D.h }))}:</strong> ${esc(textoSenal(s))}</span></li>`).join("");
     const conflicto = r.enContra.length ? t("recomendaciones.en_contra", { lista: EIA.fmt.lista(r.enContra.map(s => t("recomendaciones.nombre_" + s.id, { h: D.h }))) })
-      : t(r.disponibles === 3 ? "recomendaciones.sin_conflicto" : "recomendaciones.sin_conflicto_dos");
+      : t(r.disponibles === 4 ? "recomendaciones.sin_conflicto_cuatro" : r.disponibles === 3 ? "recomendaciones.sin_conflicto" : "recomendaciones.sin_conflicto_dos");
     const banda = regr ? `<p class="mut">${esc(t(regr.cruza ? "recomendaciones.banda_cruza" : "recomendaciones.banda_no_cruza", { p10: EIA.fmt.usd(regr.p10), p90: EIA.fmt.usd(regr.p90), precio: EIA.fmt.usd(regr.precio), h: D.h }))}</p>` : "";
     const nivel = nivelPerfil();
     const perfil = x.fueraPerfil ? `<p class="reco-perfil" role="note"><span aria-hidden="true">⚠</span> ${esc(t("recomendaciones.fuera_perfil", { nivel: EIA.nombre("nivel", nivel), vol: pct(x.vol), umbral: pct(D.mv.umbrales[nivel]) }))}</p>` : "";
@@ -141,7 +156,7 @@ ${mv.sinRecomendacion ? `<p class="mut">${esc(t("recomendaciones.sin_recomendaci
 <button type="button" data-pendiente="${esc(x.ticker)}">${esc(t("recomendaciones.recuperar"))}</button>`;
     return `<li class="card reco ${sube ? "reco-sube" : "reco-baja"}${elegida ? " elegida" : ""}" id="reco-${esc(x.ticker)}" aria-labelledby="reco-h-${esc(x.ticker)}">
 <div class="reco-cab"><h2 class="reco-titulo" id="reco-h-${esc(x.ticker)}"><a href="activo.html?t=${tk}"><bdi>${esc(x.ticker)}</bdi></a> <span class="mut">${esc(x.nombre)}</span></h2>
-<p class="reco-dir"><span class="sr">${esc(t("recomendaciones.direccion"))} </span>${EIA.ui.chipSenal(r.direccion)} ${chipFuerza(r.fuerza)}</p></div>
+<p class="reco-dir"><span class="sr">${esc(t("recomendaciones.direccion"))} </span>${EIA.ui.chipSenal(r.direccion)} ${chipFuerza(r.fuerza)}${r.disponibles === 4 ? ` <span class="chip chip-conf">${esc(t("recomendaciones.fuerza_n", { n: r.aFavor.length, m: r.disponibles }))}</span>` : ""}</p></div>
 <ul class="reco-senales">${lineas}</ul>
 <p class="reco-conflicto">${esc(conflicto)}</p>${banda}${perfil}
 <p class="acciones">${acciones}</p></li>`;
@@ -208,10 +223,12 @@ ${mv.sinRecomendacion ? `<p class="mut">${esc(t("recomendaciones.sin_recomendaci
     async cargar() {
       // 10 es imprescindible; 05 y 06 pueden faltar en una publicación real parcial (entonces quedan menos señales)
       const opcional = n => EIA.datos(ARCHIVOS[n]).catch(() => null);
-      const [c10, c05, c06, meta] = await EIA.todos([EIA.universo(), opcional("c05"), opcional("c06"), EIA.meta()]);
+      // 12 (señal de texto del Grupo D) solo existe en los datos reales; en modo profesor se usa la regla de tres
+      const texto = EIA.modo() === "real" ? EIA.datos(ARCHIVO_TEXTO, { modo: "real" }).catch(() => null) : Promise.resolve(null);
+      const [c10, c05, c06, meta, c12] = await EIA.todos([EIA.universo(), opcional("c05"), opcional("c06"), EIA.meta(), texto]);
       // h: horizonte de la regresión en sesiones, leído de 06 (fechas_pronostico), nunca escrito a mano
       const h = c06 && c06.fechas_pronostico ? c06.fechas_pronostico.length : null;
-      return { c10, c05, c06, h, corte: (EIA.modo() === "real" && EIA.corte()) || meta.fecha_corte || null };
+      return { c10, c05, c06, c12, h, corte: (EIA.modo() === "real" && EIA.corte()) || meta.fecha_corte || null };
     },
     pintar
   });

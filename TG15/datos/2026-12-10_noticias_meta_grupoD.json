@@ -1,0 +1,373 @@
+{
+ "generado_utc": "2026-12-10T22:24:50.324150+00:00",
+ "documentos_crudos": 728,
+ "documentos_unicos": 708,
+ "por_fuente": {
+  "Yahoo Finance RSS": 187,
+  "Google News RSS": 244,
+  "Bing News RSS": 80,
+  "StockTwits": 59,
+  "Hacker News": 98,
+  "MarketWatch RSS": 2,
+  "CNBC RSS": 2,
+  "CNBC Investing RSS": 9,
+  "Seeking Alpha RSS": 25,
+  "Mining.com RSS": 2
+ },
+ "por_ticker": {
+  "AAPL": 72,
+  "MSFT": 73,
+  "GOOGL": 72,
+  "AMZN": 74,
+  "NVDA": 105,
+  "BVN": 44,
+  "FSM": 82,
+  "SCCO": 49,
+  "BHP": 54,
+  "B": 83
+ },
+ "registro": [
+  [
+   "Yahoo Finance RSS",
+   "AAPL",
+   "17"
+  ],
+  [
+   "Google News RSS",
+   "AAPL",
+   "25"
+  ],
+  [
+   "Bing News RSS",
+   "AAPL",
+   "10"
+  ],
+  [
+   "Nasdaq RSS",
+   "AAPL",
+   "ERROR HTTPSConnectionPool(host='www.nasdaq.com', port=443): Read t"
+  ],
+  [
+   "StockTwits",
+   "AAPL",
+   "ERROR Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "Yahoo Finance RSS",
+   "MSFT",
+   "19"
+  ],
+  [
+   "Google News RSS",
+   "MSFT",
+   "25"
+  ],
+  [
+   "Bing News RSS",
+   "MSFT",
+   "10"
+  ],
+  [
+   "Nasdaq RSS",
+   "MSFT",
+   "ERROR HTTPSConnectionPool(host='www.nasdaq.com', port=443): Read t"
+  ],
+  [
+   "StockTwits",
+   "MSFT",
+   "ERROR Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "Yahoo Finance RSS",
+   "GOOGL",
+   "20"
+  ],
+  [
+   "Google News RSS",
+   "GOOGL",
+   "25"
+  ],
+  [
+   "Bing News RSS",
+   "GOOGL",
+   "11"
+  ],
+  [
+   "Nasdaq RSS",
+   "GOOGL",
+   "ERROR HTTPSConnectionPool(host='www.nasdaq.com', port=443): Read t"
+  ],
+  [
+   "StockTwits",
+   "GOOGL",
+   "ERROR Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "Yahoo Finance RSS",
+   "AMZN",
+   "20"
+  ],
+  [
+   "Google News RSS",
+   "AMZN",
+   "25"
+  ],
+  [
+   "Bing News RSS",
+   "AMZN",
+   "7"
+  ],
+  [
+   "Nasdaq RSS",
+   "AMZN",
+   "ERROR HTTPSConnectionPool(host='www.nasdaq.com', port=443): Read t"
+  ],
+  [
+   "StockTwits",
+   "AMZN",
+   "ERROR Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "Yahoo Finance RSS",
+   "NVDA",
+   "19"
+  ],
+  [
+   "Google News RSS",
+   "NVDA",
+   "25"
+  ],
+  [
+   "Bing News RSS",
+   "NVDA",
+   "8"
+  ],
+  [
+   "Nasdaq RSS",
+   "NVDA",
+   "ERROR HTTPSConnectionPool(host='www.nasdaq.com', port=443): Read t"
+  ],
+  [
+   "StockTwits",
+   "NVDA",
+   "ERROR Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "Yahoo Finance RSS",
+   "BVN",
+   "17"
+  ],
+  [
+   "Google News RSS",
+   "BVN",
+   "25"
+  ],
+  [
+   "Bing News RSS",
+   "BVN",
+   "2"
+  ],
+  [
+   "Nasdaq RSS",
+   "BVN",
+   "ERROR HTTPSConnectionPool(host='www.nasdaq.com', port=443): Read t"
+  ],
+  [
+   "StockTwits",
+   "BVN",
+   "ERROR Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "Yahoo Finance RSS",
+   "FSM",
+   "19"
+  ],
+  [
+   "Google News RSS",
+   "FSM",
+   "25"
+  ],
+  [
+   "Bing News RSS",
+   "FSM",
+   "11"
+  ],
+  [
+   "Nasdaq RSS",
+   "FSM",
+   "ERROR HTTPSConnectionPool(host='www.nasdaq.com', port=443): Read t"
+  ],
+  [
+   "StockTwits",
+   "FSM",
+   "30"
+  ],
+  [
+   "Yahoo Finance RSS",
+   "SCCO",
+   "19"
+  ],
+  [
+   "Google News RSS",
+   "SCCO",
+   "25"
+  ],
+  [
+   "Bing News RSS",
+   "SCCO",
+   "9"
+  ],
+  [
+   "Nasdaq RSS",
+   "SCCO",
+   "ERROR HTTPSConnectionPool(host='www.nasdaq.com', port=443): Read t"
+  ],
+  [
+   "StockTwits",
+   "SCCO",
+   "ERROR Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "Yahoo Finance RSS",
+   "BHP",
+   "18"
+  ],
+  [
+   "Google News RSS",
+   "BHP",
+   "25"
+  ],
+  [
+   "Bing News RSS",
+   "BHP",
+   "11"
+  ],
+  [
+   "Nasdaq RSS",
+   "BHP",
+   "ERROR HTTPSConnectionPool(host='www.nasdaq.com', port=443): Read t"
+  ],
+  [
+   "StockTwits",
+   "BHP",
+   "ERROR Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "Yahoo Finance RSS",
+   "B",
+   "19"
+  ],
+  [
+   "Google News RSS",
+   "B",
+   "25"
+  ],
+  [
+   "Bing News RSS",
+   "B",
+   "12"
+  ],
+  [
+   "Nasdaq RSS",
+   "B",
+   "ERROR HTTPSConnectionPool(host='www.nasdaq.com', port=443): Read t"
+  ],
+  [
+   "StockTwits",
+   "B",
+   "30"
+  ],
+  [
+   "Hacker News",
+   "NVDA",
+   "20"
+  ],
+  [
+   "Hacker News",
+   "AAPL",
+   "20"
+  ],
+  [
+   "Hacker News",
+   "MSFT",
+   "20"
+  ],
+  [
+   "Hacker News",
+   "AMZN",
+   "20"
+  ],
+  [
+   "Hacker News",
+   "GOOGL",
+   "20"
+  ],
+  [
+   "GDELT DOC 2.0",
+   "NVDA",
+   "HTTP 429"
+  ],
+  [
+   "GDELT DOC 2.0",
+   "AAPL",
+   "HTTP 429"
+  ],
+  [
+   "GDELT DOC 2.0",
+   "BVN",
+   "HTTP 429"
+  ],
+  [
+   "GDELT DOC 2.0",
+   "FSM",
+   "HTTP 429"
+  ],
+  [
+   "GDELT DOC 2.0",
+   "SCCO",
+   "HTTP 429"
+  ],
+  [
+   "MarketWatch RSS",
+   "(general)",
+   "10 entradas, 2 asignadas"
+  ],
+  [
+   "CNBC RSS",
+   "(general)",
+   "30 entradas, 2 asignadas"
+  ],
+  [
+   "CNBC Investing RSS",
+   "(general)",
+   "30 entradas, 9 asignadas"
+  ],
+  [
+   "Seeking Alpha RSS",
+   "(general)",
+   "30 entradas, 25 asignadas"
+  ],
+  [
+   "Mining.com RSS",
+   "(general)",
+   "36 entradas, 2 asignadas"
+  ]
+ ],
+ "robots_fuentes_nuevas": {
+  "Nasdaq RSS": {
+   "url": "https://www.nasdaq.com/robots.txt",
+   "error": "HTTPSConnectionPool(host='www.nasdaq.com', port=443): Read timed out. (read time"
+  },
+  "Mining.com RSS": {
+   "url": "https://www.mining.com/robots.txt",
+   "lineas_relevantes": [
+    "User-agent: *",
+    "Disallow: /wp-admin/",
+    "Allow: /wp-admin/admin-ajax.php",
+    "Disallow: /?s=",
+    "Disallow: /search/"
+   ]
+  }
+ },
+ "user_agent": "Mozilla/5.0 (proyecto educativo Mineria de Datos, Grupo D; solo lectura)"
+}

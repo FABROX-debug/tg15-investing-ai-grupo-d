@@ -1,0 +1,108 @@
+{
+ "fecha": "2026-12-10",
+ "mensajes_etiquetados": 289,
+ "origen_mensajes": {
+  "respaldo_profesor_2026-12-04": 259,
+  "grupo": 30
+ },
+ "tasa_base": 0.737,
+ "clase_mayoritaria": "positive",
+ "tabla": [
+  {
+   "clave": "vader",
+   "motor": "VADER",
+   "cobertura_pct": 63.0,
+   "exactitud": 0.709,
+   "exactitud_balanceada": 0.662,
+   "exactitud_sobre_todos": 0.446,
+   "segundos": 0.02,
+   "ms_por_mensaje": 0.07,
+   "supera_tasa_base": false,
+   "nuevo_del_grupo": false
+  },
+  {
+   "clave": "lm",
+   "motor": "Loughran-McDonald",
+   "cobertura_pct": 30.1,
+   "exactitud": 0.586,
+   "exactitud_balanceada": 0.698,
+   "exactitud_sobre_todos": 0.176,
+   "segundos": 0.06,
+   "ms_por_mensaje": 0.21,
+   "supera_tasa_base": false,
+   "nuevo_del_grupo": false
+  },
+  {
+   "clave": "finbert",
+   "motor": "FinBERT (ProsusAI)",
+   "cobertura_pct": 28.0,
+   "exactitud": 0.728,
+   "exactitud_balanceada": 0.77,
+   "exactitud_sobre_todos": 0.204,
+   "segundos": 14.1,
+   "ms_por_mensaje": 48.79,
+   "supera_tasa_base": false,
+   "nuevo_del_grupo": false
+  },
+  {
+   "clave": "llm",
+   "motor": "LLM libre (Qwen2.5-0.5B-Instruct)",
+   "cobertura_pct": 76.8,
+   "exactitud": 0.775,
+   "exactitud_balanceada": 0.72,
+   "exactitud_sobre_todos": 0.595,
+   "segundos": 93.64,
+   "ms_por_mensaje": 324.01,
+   "supera_tasa_base": true,
+   "nuevo_del_grupo": false
+  },
+  {
+   "clave": "roberta",
+   "motor": "Quinto motor: Twitter-RoBERTa (cardiffnlp)",
+   "cobertura_pct": 60.9,
+   "exactitud": 0.801,
+   "exactitud_balanceada": 0.777,
+   "exactitud_sobre_todos": 0.488,
+   "segundos": 14.46,
+   "ms_por_mensaje": 50.03,
+   "supera_tasa_base": true,
+   "nuevo_del_grupo": true
+  }
+ ],
+ "contradicciones": 62,
+ "ejemplos_contradiccion": [
+  {
+   "ticker": "FSM",
+   "autor": "positive",
+   "vader": "positive",
+   "lm": "negative",
+   "finbert": "negative",
+   "llm": "neutral",
+   "roberta": "negative",
+   "texto": "I would love nothing more than a massive rally for gold and silver miners this week forcing people waiting on the sideline to chase higher. Way too many people "
+  },
+  {
+   "ticker": "BHP",
+   "autor": "positive",
+   "vader": "positive",
+   "lm": "positive",
+   "finbert": "negative",
+   "llm": "positive",
+   "roberta": "neutral",
+   "texto": "NovaRed Mining filed a provisional patent for its AI exploration platform on April 17, 2026, under filing ID NRED-2026-001, securing a 12-month priority window "
+  },
+  {
+   "ticker": "BHP",
+   "autor": "positive",
+   "vader": "positive",
+   "lm": "negative",
+   "finbert": "neutral",
+   "llm": "negative",
+   "roberta": "neutral",
+   "texto": "$BHP $RIO $FSUGY A extraordinary case : CRML NPV multiplied by 9 ! In april 2025 PEA was released for project Tanbreez in Greenland with 3B$ NPV . PEA author wa"
+  }
+ ],
+ "regla_contradicciones": "Cuando los motores se contradicen, el sistema usa solo el motor recomendado; la tabla de contradicciones queda como advertencia de incertidumbre (no se promedian etiquetas opuestas).",
+ "recomendado": "Quinto motor: Twitter-RoBERTa (cardiffnlp)",
+ "criterio_recomendado": "mayor exactitud balanceada entre los motores con cobertura de al menos 50 %"
+}

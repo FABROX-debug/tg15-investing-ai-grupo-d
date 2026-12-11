@@ -166,39 +166,67 @@ skinparam ActivityDiamondBorderColor black
 skinparam ActivityBarColor black
 skinparam ActorBorderColor black
 skinparam ClassAttributeIconSize 0
-title Clases — Misión 4: Módulo de clustering de carteras con botón Enviar
+title Clases — Misión 4 (Grupo D): clustering de carteras con Enviar, Comparar y reporte
 
 class Cartera {
     + nombre : String
     + pesos : Map<String, float>
 }
+class QuintaCartera {
+    + nombre = "Pesos iguales (26 activos)"
+    + referencia ingenua
+}
 class MatrizCorrelacion {
     + tickers : List<String>
-    + distancia() : Matriz
+    + correlacion : Matriz
+    + covarianzaAnual : Matriz
+    + distancia() : sqrt(0,5 (1 - rho))
 }
 class ClusteringJerarquico {
-    + enlace : String
-    + corte : float
+    + enlace = "promedio"
+    + corte : 0,3 | 0,5 | 0,7
     + agrupar(c : Cartera) : Grupos
 }
 class MetricasDiversificacion {
     + enc : float
+    + pesoMayorGrupo : float
+    + pesoDosMayores : float
     + razonDiversificacion : float
     + correlacionMedia : float
     + cofenetica : float
+    + silueta : float
+    + volatilidadAnual : float
+    + interpretar() : List<Lectura>
 }
-class ReporteCartera {
-    + dendrograma : Imagen
-    + lectura : List<String>
+class ReporteDeClustering {
+    + grupos : List<List<String>>
+    + lecturas : List<Lectura>
+    + aTexto() : String
+}
+class ExportadorDeReporte {
+    + descargar(r : ReporteDeClustering) : archivo .txt
 }
 class BotonEnviar {
-    + enviar(c : Cartera) : ReporteCartera
+    + enviar(c : Cartera, corte) : ReporteDeClustering
+}
+class BotonComparar {
+    + comparar(carteras : List<Cartera>, corte) : Tabla
 }
 
+Cartera <|-- QuintaCartera
 BotonEnviar --> ClusteringJerarquico : invoca
+BotonComparar --> ClusteringJerarquico : invoca por cartera
 Cartera --> ClusteringJerarquico
 MatrizCorrelacion --> ClusteringJerarquico
 ClusteringJerarquico --> MetricasDiversificacion
-MetricasDiversificacion --> ReporteCartera
+MetricasDiversificacion --> ReporteDeClustering
+ReporteDeClustering --> ExportadorDeReporte
+
+note bottom of ClusteringJerarquico
+  El mismo cálculo existe en Python
+  (pipeline/tg15/clustering_carteras.py) y en JS
+  (js/lib/clustering_core.js); una prueba
+  unitaria exige que coincidan.
+end note
 
 @enduml

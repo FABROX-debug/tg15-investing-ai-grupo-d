@@ -6,3 +6,5 @@ lightgbm==4.7.0
 pymoo==0.6.2
 # Instalar torch==2.15.0 desde el índice CPU antes de este archivo.
 torch==2.15.0
+networkx==3.7
+statsmodels==0.15.0

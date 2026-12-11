@@ -6,7 +6,11 @@ skinparam actorStyle awesome
 skinparam style strictuml
 skinparam RoundCorner 15
 skinparam BoxPadding 15
-skinparam ParticipantPadding 20
+<style>
+participant {
+  Padding 20
+}
+</style>
 skinparam defaultFontName "Arial"
 skinparam backgroundColor white
 skinparam Shadowing true
@@ -129,24 +133,31 @@ skinparam ActivityDiamondBorderColor black
 skinparam ActivityBarColor black
 skinparam ActorBorderColor black
 skinparam ClassAttributeIconSize 0
-title Secuencia — Misión 3: Integrar la señal de texto y desplegar todos los modelos del curso
+title Secuencia — Misión 3 (Grupo D): señal de texto integrada y despliegue diario
 
 actor "Equipo" as EQ
 participant "Repositorio\ndel grupo" as REP
 participant "Pipeline\n(GitHub Actions)" as PIP
-participant "Modelos de los\ntemas 10 a 14" as MOD
-participant "Consolidador" as CON
+participant "Modelos de los\ntemas 9 a 14" as MOD
+participant "Consolidador\n(regla de 4 señales)" as CON
+participant "Validador\n(validar_tg15.py)" as VAL
 participant "Sitio\n(GitHub Pages)" as WEB
 
-EQ -> REP : copiar la línea base y su guía de estudiantes
-EQ -> MOD : empaquetar cada modelo como módulo
-MOD --> REP : archivos de modelo y contrato JSON
-EQ -> PIP : programar el flujo diario
-PIP -> MOD : reentrenar o inferir
-MOD --> CON : probabilidades por activo
-PIP -> CON : señal de texto
-CON -> REP : recomendaciones con 4 o más señales
-REP -> WEB : publicar
-WEB --> EQ : demo operando la página
+EQ -> REP : motores y titulares con fecha (TG15/datos)
+PIP -> MOD : calcular 14 a 17 con datos reales
+MOD --> PIP : clustering, ARIMA, grafo, interpretabilidad
+PIP -> CON : clasificadores, regresión, tendencia y texto
+CON --> PIP : SUBE o BAJA, fuerza «n de 4»\ny permutación con 2000 barajadas
+PIP -> PIP : registrar instantánea diaria\n(historial_senal)
+PIP -> VAL : validar los siete archivos nuevos
+alt el validador aprueba
+    VAL --> PIP : ok
+    PIP -> REP : commit de data_real
+    REP -> WEB : publicar
+    WEB --> EQ : demo operando las páginas
+else el validador falla
+    VAL --> PIP : error
+    PIP --> EQ : no se publica; data_real queda como estaba
+end
 
 @enduml

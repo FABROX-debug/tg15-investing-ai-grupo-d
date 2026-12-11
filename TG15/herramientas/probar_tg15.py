@@ -32,6 +32,14 @@ def contexto(staging):
     for t in panel:
         p = leer(dr / "precios" / f"{t}.json")
         datos[t] = pd.DataFrame({k: p[k] for k in "ohlcv"}, index=pd.to_datetime(p["fechas"]))
+    # El pipeline descarga también el VIX (variable de los modelos); en local se baja con yfinance
+    try:
+        import yfinance as yf
+        v = yf.download("^VIX", start=str(panel.index[0].date()), auto_adjust=True, progress=False)
+        v.columns = [c[0].lower()[0] for c in v.columns]
+        datos["^VIX"] = v.rename(columns={"o": "o"})
+    except Exception as ex:
+        print("sin VIX:", ex)
     salida = {n: leer(dr / NOMBRES[n]) for n in ["04", "05", "06", "07", "08", "10"]}
     corte = leer(dr / "meta.json")["fecha_corte"]
     return {"universo": universo, "datos": datos, "panel": panel, "corte": corte, "salida": salida,
