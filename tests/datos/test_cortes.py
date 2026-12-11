@@ -27,9 +27,16 @@ class Cortes(unittest.TestCase):
         fuente=ROOT/'data_real'
         indice=json.loads((fuente/'cortes/index.json').read_text(encoding='utf-8'))
         historia=json.loads((fuente/'cierres_historicos.json').read_text(encoding='utf-8'))
-        meses={f[:7]:f for f in historia['fechas'] if f[:7]<indice['ultimo'][:7]}
-        self.assertEqual(indice['cortes'],list(meses.values())[-12:])
+        meta=json.loads((fuente/'meta.json').read_text(encoding='utf-8'))
         self.assertEqual(len(indice['cortes']),12)
+        referencia = indice['ultimo']
+        if meta['metodologia']['modo'] == 'diario':
+            # La publicación diaria conserva los cortes de la última corrida histórica.
+            auditoria = fuente / 'cortes' / indice['cortes'][-1] / 'auditoria.json'
+            snapshot = json.loads(auditoria.read_text(encoding='utf-8'))
+            referencia = snapshot['precios_validacion']['corte_descarga']
+        meses = {fecha[:7]: fecha for fecha in historia['fechas'] if fecha[:7] < referencia[:7]}
+        self.assertEqual(indice['cortes'], list(meses.values())[-12:])
         for numero,alterar in [
             ('05',lambda d:d['predicciones']['AAPL']['modelos'][0].update(senal='NEUTRO')),
             ('06',lambda d:d['fechas_pronostico'].__setitem__(0,indice['cortes'][0])),
