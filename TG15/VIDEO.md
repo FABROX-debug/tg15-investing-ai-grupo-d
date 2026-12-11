@@ -39,7 +39,7 @@ La especificación sugiere 2 minutos de arquitectura, 4 de demo, 2 de honestidad
 
 ## Cómo preparar tu parte
 
-**Qué decir, con las cifras:** [`GUION_POR_PERSONA.md`](GUION_POR_PERSONA.md).
+**Qué decir:** estudia tu página en el sitio y explica sus cifras con tus palabras.
 
 
 1. Escribe en 4 o 5 puntos lo que vas a decir. **No leas un texto**: se nota y baja la claridad.
